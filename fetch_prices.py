@@ -16,7 +16,7 @@ import yfinance as yf
 HERE = Path(__file__).resolve().parent
 SYMBOLS_FILE = HERE / "symbols.csv"
 OUTPUT_FILE = HERE / "prices.csv"
-COLUMNS = ["Symbol", "Name", "Type", "Currency", "Last", "PrevClose",
+COLUMNS = ["Symbol", "Name", "Type", "Currency", "Multiplier", "Bloomberg", "Source", "Last", "PrevClose",
            "Change", "ChangePct", "DayHigh", "DayLow", "PriceDate", "UpdatedUTC", "Status"]
 
 
@@ -55,8 +55,14 @@ def build_rows(symbols, data):
     for s in symbols:
         row = {k: "" for k in COLUMNS}
         row.update(Symbol=s["Symbol"], Name=s.get("Name", ""), Type=s.get("Type", ""),
-                   Currency=s.get("Currency", ""), UpdatedUTC=now)
-        df = bars_for(data, s["Symbol"])
+                   Currency=s.get("Currency", ""), Multiplier=s.get("Multiplier", ""),
+                   Bloomberg=s.get("Bloomberg", ""), UpdatedUTC=now)
+        df, status, source = bars_for(data, s["Symbol"]), "OK", s["Symbol"]
+        fb = (s.get("Fallback") or "").strip()
+        if df is None and fb:
+            df, source = bars_for(data, fb), fb
+            status = "OK - front month" if fb.endswith("=F") else "PROXY - cash index"
+        row["Source"] = source if df is not None else ""
         if df is None:
             row["Status"] = "NO DATA"
         else:
@@ -66,7 +72,7 @@ def build_rows(symbols, data):
                        DayHigh=round(float(df["High"].iloc[-1]), 6),
                        DayLow=round(float(df["Low"].iloc[-1]), 6),
                        PriceDate=df.index[-1].strftime("%Y-%m-%d"),
-                       Status="OK")
+                       Status=status)
             if prev:
                 row.update(PrevClose=round(prev, 6), Change=round(last - prev, 6),
                            ChangePct=round((last - prev) / prev * 100, 4))
@@ -85,14 +91,15 @@ def main():
     symbols = load_symbols()
     if not symbols:
         sys.exit("symbols.csv has no symbols")
-    data = download([s["Symbol"] for s in symbols])
+    tickers = {s["Symbol"] for s in symbols} | {s["Fallback"].strip() for s in symbols if (s.get("Fallback") or "").strip()}
+    data = download(sorted(tickers))
     rows = build_rows(symbols, data)
     write_csv(rows)
-    ok = sum(r["Status"] == "OK" for r in rows)
+    ok = sum(r["Status"].startswith(("OK", "PROXY")) for r in rows)
     print(f"Wrote {len(rows)} rows ({ok} OK) to {OUTPUT_FILE.name}")
     for r in rows:
         if r["Status"] != "OK":
-            print(f"  no data: {r['Symbol']}")
+            print(f"  {r['Status']}: {r['Symbol']} -> {r['Source']}")
     if ok == 0:
         sys.exit("No prices fetched - Yahoo may be blocking or symbols are wrong")
 
