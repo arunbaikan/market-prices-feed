@@ -1,0 +1,18 @@
+Symbol,Name,Type,Currency
+AAPL,Apple Inc,Stock,USD
+MSFT,Microsoft Corp,Stock,USD
+NVDA,NVIDIA Corp,Stock,USD
+ASML.AS,ASML Holding (Amsterdam),Stock,EUR
+SAP.DE,SAP SE (Xetra),Stock,EUR
+SPY,SPDR S&P 500 ETF,ETF,USD
+QQQ,Invesco QQQ ETF,ETF,USD
+^GSPC,S&P 500 Index,Index,USD
+ES=F,E-mini S&P 500 Future,Future,USD
+NQ=F,E-mini Nasdaq 100 Future,Future,USD
+GC=F,Gold Future (COMEX),Future,USD
+SI=F,Silver Future (COMEX),Future,USD
+CL=F,Crude Oil WTI Future (NYMEX),Future,USD
+NG=F,Natural Gas Future (NYMEX),Future,USD
+EURUSD=X,EUR/USD,Currency,USD
+USDINR=X,USD/INR,Currency,INR
+AAPL270115C00250000,AAPL Jan-2027 250 Call,Option,USD
