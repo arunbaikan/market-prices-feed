@@ -757,7 +757,7 @@ KC=F,Coffee (cents) (front month),Future,USD,375
 SB=F,Sugar #11 (cents) (front month),Future,USD,1120
 CT=F,Cotton (cents) (front month),Future,USD,500
 OJ=F,Orange Juice (cents) (front month),Future,USD,150
-DX=F,US Dollar Index (front month),Future,USD,1000
+DX-Y.NYB,US Dollar Index (ICE spot),Index,USD,1
 6E=F,Euro FX (front month),Future,USD,125000
 6B=F,British Pound (front month),Future,USD,62500
 6J=F,Japanese Yen (front month),Future,USD,12500000
