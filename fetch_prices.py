@@ -18,8 +18,8 @@ SYMBOLS_FILE = HERE / "symbols.csv"          # client's own list (always first)
 UNIVERSE_FILES = [HERE / "universe.csv", HERE / "options_universe.csv"]  # wider market list
 BATCH = 150
 OUTPUT_FILE = HERE / "prices.csv"
-COLUMNS = ["List", "Symbol", "Name", "Type", "Currency", "Multiplier", "Bloomberg", "Source", "Last", "PrevClose",
-           "Change", "ChangePct", "DayHigh", "DayLow", "PriceDate", "UpdatedUTC", "Status"]
+COLUMNS = ["Symbol", "Name", "Type", "Currency", "Multiplier", "Bloomberg", "Source", "Last", "PrevClose",
+           "Change", "ChangePct", "DayHigh", "DayLow", "PriceDate", "UpdatedUTC", "Status", "List"]
 
 
 def load_symbols(path=SYMBOLS_FILE):
