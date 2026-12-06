@@ -14,9 +14,11 @@ import pandas as pd
 import yfinance as yf
 
 HERE = Path(__file__).resolve().parent
-SYMBOLS_FILE = HERE / "symbols.csv"
+SYMBOLS_FILE = HERE / "symbols.csv"          # client's own list (always first)
+UNIVERSE_FILES = [HERE / "universe.csv", HERE / "options_universe.csv"]  # wider market list
+BATCH = 150
 OUTPUT_FILE = HERE / "prices.csv"
-COLUMNS = ["Symbol", "Name", "Type", "Currency", "Multiplier", "Bloomberg", "Source", "Last", "PrevClose",
+COLUMNS = ["List", "Symbol", "Name", "Type", "Currency", "Multiplier", "Bloomberg", "Source", "Last", "PrevClose",
            "Change", "ChangePct", "DayHigh", "DayLow", "PriceDate", "UpdatedUTC", "Status"]
 
 
@@ -29,9 +31,35 @@ def load_symbols(path=SYMBOLS_FILE):
 
 
 def download(tickers):
-    """Daily bars for the last few days; today's bar updates intraday."""
-    return yf.download(tickers, period="7d", interval="1d", group_by="ticker",
-                       auto_adjust=False, threads=True, progress=False)
+    """Daily bars for the last few days (today's bar updates intraday), in batches."""
+    import time
+    parts = []
+    for i in range(0, len(tickers), BATCH):
+        chunk = tickers[i:i + BATCH]
+        try:
+            df = yf.download(chunk, period="7d", interval="1d", group_by="ticker",
+                             auto_adjust=False, threads=True, progress=False)
+            if df is not None and not df.empty:
+                if not isinstance(df.columns, pd.MultiIndex):  # single-ticker batch
+                    df = pd.concat({chunk[0]: df}, axis=1)
+                parts.append(df)
+        except Exception as e:
+            print(f"batch {i // BATCH + 1} failed: {e}")
+        time.sleep(1)
+    return pd.concat(parts, axis=1) if parts else pd.DataFrame()
+
+
+def load_all():
+    """Client symbols first, then universe files; duplicates skipped."""
+    rows, seen = [], set()
+    for r in load_symbols():
+        r["List"] = "Client"; rows.append(r); seen.add(r["Symbol"])
+    for p in UNIVERSE_FILES:
+        if p.exists():
+            for r in load_symbols(p):
+                if r["Symbol"] not in seen:
+                    r["List"] = "Market"; rows.append(r); seen.add(r["Symbol"])
+    return rows
 
 
 def bars_for(data, ticker):
@@ -54,7 +82,7 @@ def build_rows(symbols, data):
     out = []
     for s in symbols:
         row = {k: "" for k in COLUMNS}
-        row.update(Symbol=s["Symbol"], Name=s.get("Name", ""), Type=s.get("Type", ""),
+        row.update(List=s.get("List", ""), Symbol=s["Symbol"], Name=s.get("Name", ""), Type=s.get("Type", ""),
                    Currency=s.get("Currency", ""), Multiplier=s.get("Multiplier", ""),
                    Bloomberg=s.get("Bloomberg", ""), UpdatedUTC=now)
         df, status, source = bars_for(data, s["Symbol"]), "OK", s["Symbol"]
@@ -88,7 +116,7 @@ def write_csv(rows, path=OUTPUT_FILE):
 
 
 def main():
-    symbols = load_symbols()
+    symbols = load_all()
     if not symbols:
         sys.exit("symbols.csv has no symbols")
     tickers = {s["Symbol"] for s in symbols} | {s["Fallback"].strip() for s in symbols if (s.get("Fallback") or "").strip()}
@@ -98,7 +126,7 @@ def main():
     ok = sum(r["Status"].startswith(("OK", "PROXY")) for r in rows)
     print(f"Wrote {len(rows)} rows ({ok} OK) to {OUTPUT_FILE.name}")
     for r in rows:
-        if r["Status"] != "OK":
+        if r["Status"] != "OK" and (r["List"] == "Client" or r["Status"] == "NO DATA"):
             print(f"  {r['Status']}: {r['Symbol']} -> {r['Source']}")
     if ok == 0:
         sys.exit("No prices fetched - Yahoo may be blocking or symbols are wrong")

@@ -1,0 +1,823 @@
+Symbol,Name,Type,Currency,Multiplier
+MMM,3M,Stock,USD,1
+AOS,A. O. Smith,Stock,USD,1
+ABT,Abbott Laboratories,Stock,USD,1
+ABBV,AbbVie,Stock,USD,1
+ACN,Accenture,Stock,USD,1
+ADBE,Adobe Inc.,Stock,USD,1
+AMD,Advanced Micro Devices,Stock,USD,1
+AES,AES Corporation,Stock,USD,1
+AFL,Aflac,Stock,USD,1
+A,Agilent Technologies,Stock,USD,1
+APD,Air Products,Stock,USD,1
+ABNB,Airbnb,Stock,USD,1
+AKAM,Akamai Technologies,Stock,USD,1
+ALB,Albemarle Corporation,Stock,USD,1
+ARE,Alexandria Real Estate Equities,Stock,USD,1
+ALGN,Align Technology,Stock,USD,1
+ALLE,Allegion,Stock,USD,1
+LNT,Alliant Energy,Stock,USD,1
+ALL,Allstate,Stock,USD,1
+GOOGL,Alphabet Inc. (Class A),Stock,USD,1
+GOOG,Alphabet Inc. (Class C),Stock,USD,1
+MO,Altria,Stock,USD,1
+AMZN,Amazon,Stock,USD,1
+AMCR,Amcor,Stock,USD,1
+AEE,Ameren,Stock,USD,1
+AEP,American Electric Power,Stock,USD,1
+AXP,American Express,Stock,USD,1
+AIG,American International Group,Stock,USD,1
+AMT,American Tower,Stock,USD,1
+AWK,American Water Works,Stock,USD,1
+AMP,Ameriprise Financial,Stock,USD,1
+AME,Ametek,Stock,USD,1
+AMGN,Amgen,Stock,USD,1
+APH,Amphenol,Stock,USD,1
+ADI,Analog Devices,Stock,USD,1
+AON,Aon plc,Stock,USD,1
+APA,APA Corporation,Stock,USD,1
+APO,Apollo Global Management,Stock,USD,1
+AAPL,Apple Inc.,Stock,USD,1
+AMAT,Applied Materials,Stock,USD,1
+APP,AppLovin,Stock,USD,1
+APTV,Aptiv,Stock,USD,1
+ACGL,Arch Capital Group,Stock,USD,1
+ADM,Archer Daniels Midland,Stock,USD,1
+ARES,Ares Management,Stock,USD,1
+ANET,Arista Networks,Stock,USD,1
+AJG,Arthur J. Gallagher & Co.,Stock,USD,1
+AIZ,Assurant,Stock,USD,1
+T,AT&T,Stock,USD,1
+ATO,Atmos Energy,Stock,USD,1
+ADSK,Autodesk,Stock,USD,1
+ADP,Automatic Data Processing,Stock,USD,1
+AZO,AutoZone,Stock,USD,1
+AVY,Avery Dennison,Stock,USD,1
+AXON,Axon Enterprise,Stock,USD,1
+BKR,Baker Hughes,Stock,USD,1
+BALL,Ball Corporation,Stock,USD,1
+BAC,Bank of America,Stock,USD,1
+BAX,Baxter International,Stock,USD,1
+BDX,Becton Dickinson,Stock,USD,1
+BRK-B,Berkshire Hathaway,Stock,USD,1
+BBY,Best Buy,Stock,USD,1
+TECH,Bio-Techne,Stock,USD,1
+BIIB,Biogen,Stock,USD,1
+BLK,BlackRock,Stock,USD,1
+BX,Blackstone Inc.,Stock,USD,1
+XYZ,"Block, Inc.",Stock,USD,1
+BE,Bloom Energy,Stock,USD,1
+BNY,BNY Mellon,Stock,USD,1
+BA,Boeing,Stock,USD,1
+BKNG,Booking Holdings,Stock,USD,1
+BSX,Boston Scientific,Stock,USD,1
+BMY,Bristol Myers Squibb,Stock,USD,1
+AVGO,Broadcom,Stock,USD,1
+BR,Broadridge Financial Solutions,Stock,USD,1
+BRO,Brown & Brown,Stock,USD,1
+BF-B,Brown–Forman,Stock,USD,1
+BG,Bunge Global,Stock,USD,1
+BXP,"BXP, Inc.",Stock,USD,1
+CHRW,C.H. Robinson,Stock,USD,1
+CDNS,Cadence Design Systems,Stock,USD,1
+CPT,Camden Property Trust,Stock,USD,1
+COF,Capital One,Stock,USD,1
+CAH,Cardinal Health,Stock,USD,1
+CCL,Carnival Corporation,Stock,USD,1
+CARR,Carrier Global,Stock,USD,1
+CVNA,Carvana,Stock,USD,1
+CASY,Casey's,Stock,USD,1
+CAT,Caterpillar Inc.,Stock,USD,1
+CBOE,Cboe Global Markets,Stock,USD,1
+CBRE,CBRE Group,Stock,USD,1
+CDW,CDW Corporation,Stock,USD,1
+COR,Cencora,Stock,USD,1
+CNC,Centene Corporation,Stock,USD,1
+CNP,CenterPoint Energy,Stock,USD,1
+CF,CF Industries,Stock,USD,1
+CRL,Charles River Laboratories,Stock,USD,1
+SCHW,Charles Schwab Corporation,Stock,USD,1
+CHTR,Charter Communications,Stock,USD,1
+CVX,Chevron Corporation,Stock,USD,1
+CMG,Chipotle Mexican Grill,Stock,USD,1
+CB,Chubb Limited,Stock,USD,1
+CHD,Church & Dwight,Stock,USD,1
+CIEN,Ciena,Stock,USD,1
+CI,Cigna,Stock,USD,1
+CINF,Cincinnati Financial,Stock,USD,1
+CTAS,Cintas,Stock,USD,1
+CSCO,Cisco,Stock,USD,1
+C,Citigroup,Stock,USD,1
+CFG,Citizens Financial Group,Stock,USD,1
+CLX,Clorox,Stock,USD,1
+CME,CME Group,Stock,USD,1
+CMS,CMS Energy,Stock,USD,1
+KO,Coca-Cola Company (The),Stock,USD,1
+CTSH,Cognizant,Stock,USD,1
+COHR,Coherent Corp.,Stock,USD,1
+COIN,Coinbase,Stock,USD,1
+CL,Colgate-Palmolive,Stock,USD,1
+CMCSA,Comcast,Stock,USD,1
+FIX,Comfort Systems USA,Stock,USD,1
+COP,ConocoPhillips,Stock,USD,1
+ED,Consolidated Edison,Stock,USD,1
+STZ,Constellation Brands,Stock,USD,1
+CEG,Constellation Energy,Stock,USD,1
+COO,Cooper Companies (The),Stock,USD,1
+CPRT,Copart,Stock,USD,1
+GLW,Corning Inc.,Stock,USD,1
+CPAY,Corpay,Stock,USD,1
+CSGP,CoStar Group,Stock,USD,1
+COST,Costco,Stock,USD,1
+CRH,CRH plc,Stock,USD,1
+CRWD,CrowdStrike,Stock,USD,1
+CCI,Crown Castle,Stock,USD,1
+CSX,CSX Corporation,Stock,USD,1
+CMI,Cummins,Stock,USD,1
+CVS,CVS Health,Stock,USD,1
+DHR,Danaher Corporation,Stock,USD,1
+DRI,Darden Restaurants,Stock,USD,1
+DDOG,Datadog,Stock,USD,1
+DVA,DaVita,Stock,USD,1
+DECK,Deckers Brands,Stock,USD,1
+DE,Deere & Company,Stock,USD,1
+DELL,Dell Technologies,Stock,USD,1
+DAL,Delta Air Lines,Stock,USD,1
+DVN,Devon Energy,Stock,USD,1
+DXCM,Dexcom,Stock,USD,1
+FANG,Diamondback Energy,Stock,USD,1
+DLR,Digital Realty,Stock,USD,1
+DG,Dollar General,Stock,USD,1
+DLTR,Dollar Tree,Stock,USD,1
+D,Dominion Energy,Stock,USD,1
+DPZ,Domino's,Stock,USD,1
+DASH,DoorDash,Stock,USD,1
+DOV,Dover Corporation,Stock,USD,1
+DOW,Dow Inc.,Stock,USD,1
+DHI,D. R. Horton,Stock,USD,1
+DTE,DTE Energy,Stock,USD,1
+DUK,Duke Energy,Stock,USD,1
+DD,DuPont,Stock,USD,1
+ETN,Eaton Corporation,Stock,USD,1
+EBAY,eBay Inc.,Stock,USD,1
+ECHO,EchoStar,Stock,USD,1
+ECL,Ecolab,Stock,USD,1
+EIX,Edison International,Stock,USD,1
+EW,Edwards Lifesciences,Stock,USD,1
+ELV,Elevance Health,Stock,USD,1
+EME,Emcor,Stock,USD,1
+EMR,Emerson Electric,Stock,USD,1
+ETR,Entergy,Stock,USD,1
+EOG,EOG Resources,Stock,USD,1
+EQT,EQT Corporation,Stock,USD,1
+EFX,Equifax,Stock,USD,1
+EQIX,Equinix,Stock,USD,1
+ERIE,Erie Indemnity,Stock,USD,1
+ESS,Essex Property Trust,Stock,USD,1
+EL,Estée Lauder Companies (The),Stock,USD,1
+EG,Everest Group,Stock,USD,1
+EVRG,Evergy,Stock,USD,1
+P,Everpure,Stock,USD,1
+ES,Eversource Energy,Stock,USD,1
+EXC,Exelon,Stock,USD,1
+EXE,Expand Energy,Stock,USD,1
+EXPE,Expedia Group,Stock,USD,1
+EXPD,Expeditors International,Stock,USD,1
+EXR,Extra Space Storage,Stock,USD,1
+XOM,ExxonMobil,Stock,USD,1
+FFIV,"F5, Inc.",Stock,USD,1
+FDS,FactSet,Stock,USD,1
+FICO,Fair Isaac,Stock,USD,1
+FAST,Fastenal,Stock,USD,1
+FRT,Federal Realty Investment Trust,Stock,USD,1
+FDX,FedEx,Stock,USD,1
+FDXF,FedEx Freight,Stock,USD,1
+FERG,Ferguson Enterprises,Stock,USD,1
+FIS,Fidelity National Information Services,Stock,USD,1
+FITB,Fifth Third Bancorp,Stock,USD,1
+FSLR,First Solar,Stock,USD,1
+FE,FirstEnergy,Stock,USD,1
+FISV,Fiserv,Stock,USD,1
+FLEX,Flex Ltd.,Stock,USD,1
+F,Ford Motor Company,Stock,USD,1
+FTNT,Fortinet,Stock,USD,1
+FTV,Fortive,Stock,USD,1
+FOXA,Fox Corporation (Class A),Stock,USD,1
+FOX,Fox Corporation (Class B),Stock,USD,1
+BEN,Franklin Resources,Stock,USD,1
+FCX,Freeport-McMoRan,Stock,USD,1
+GRMN,Garmin,Stock,USD,1
+IT,Gartner,Stock,USD,1
+GE,GE Aerospace,Stock,USD,1
+GEHC,GE HealthCare,Stock,USD,1
+GEV,GE Vernova,Stock,USD,1
+GEN,Gen Digital,Stock,USD,1
+GNRC,Generac,Stock,USD,1
+GD,General Dynamics,Stock,USD,1
+GIS,General Mills,Stock,USD,1
+GM,General Motors,Stock,USD,1
+GPC,Genuine Parts Company,Stock,USD,1
+GILD,Gilead Sciences,Stock,USD,1
+GPN,Global Payments,Stock,USD,1
+GL,Globe Life,Stock,USD,1
+GDDY,GoDaddy,Stock,USD,1
+GS,Goldman Sachs,Stock,USD,1
+HAL,Halliburton,Stock,USD,1
+HIG,Hartford (The),Stock,USD,1
+HAS,Hasbro,Stock,USD,1
+HCA,HCA Healthcare,Stock,USD,1
+DOC,Healthpeak Properties,Stock,USD,1
+HSIC,Henry Schein,Stock,USD,1
+HSY,Hershey Company (The),Stock,USD,1
+HPE,Hewlett Packard Enterprise,Stock,USD,1
+HLT,Hilton Worldwide,Stock,USD,1
+HD,Home Depot (The),Stock,USD,1
+HONA,Honeywell Aerospace,Stock,USD,1
+HON,Honeywell Technologies,Stock,USD,1
+HRL,Hormel Foods,Stock,USD,1
+HST,Host Hotels & Resorts,Stock,USD,1
+HWM,Howmet Aerospace,Stock,USD,1
+HPQ,HP Inc.,Stock,USD,1
+HUBB,Hubbell Incorporated,Stock,USD,1
+HUM,Humana,Stock,USD,1
+HBAN,Huntington Bancshares,Stock,USD,1
+HII,Huntington Ingalls Industries,Stock,USD,1
+IBM,IBM,Stock,USD,1
+IEX,IDEX Corporation,Stock,USD,1
+IDXX,Idexx Laboratories,Stock,USD,1
+ITW,Illinois Tool Works,Stock,USD,1
+ILMN,"Illumina, Inc.",Stock,USD,1
+INCY,Incyte,Stock,USD,1
+IR,Ingersoll Rand,Stock,USD,1
+PODD,Insulet Corporation,Stock,USD,1
+INTC,Intel,Stock,USD,1
+IBKR,Interactive Brokers,Stock,USD,1
+ICE,Intercontinental Exchange,Stock,USD,1
+IFF,International Flavors & Fragrances,Stock,USD,1
+IP,International Paper,Stock,USD,1
+INTU,Intuit,Stock,USD,1
+ISRG,Intuitive Surgical,Stock,USD,1
+IVZ,Invesco,Stock,USD,1
+INVH,Invitation Homes,Stock,USD,1
+IQV,IQVIA,Stock,USD,1
+IRM,Iron Mountain,Stock,USD,1
+JBHT,J.B. Hunt,Stock,USD,1
+JBL,Jabil,Stock,USD,1
+JKHY,Jack Henry & Associates,Stock,USD,1
+J,Jacobs Solutions,Stock,USD,1
+JNJ,Johnson & Johnson,Stock,USD,1
+JCI,Johnson Controls,Stock,USD,1
+JPM,JPMorgan Chase,Stock,USD,1
+KDP,Keurig Dr Pepper,Stock,USD,1
+KEY,KeyCorp,Stock,USD,1
+KEYS,Keysight Technologies,Stock,USD,1
+KMB,Kimberly-Clark,Stock,USD,1
+KIM,Kimco Realty,Stock,USD,1
+KMI,Kinder Morgan,Stock,USD,1
+KKR,KKR & Co.,Stock,USD,1
+KLAC,KLA Corporation,Stock,USD,1
+KHC,Kraft Heinz,Stock,USD,1
+KR,Kroger,Stock,USD,1
+LHX,L3Harris,Stock,USD,1
+LH,Labcorp,Stock,USD,1
+LRCX,Lam Research,Stock,USD,1
+LVS,Las Vegas Sands,Stock,USD,1
+LDOS,Leidos,Stock,USD,1
+LEN,Lennar,Stock,USD,1
+LII,Lennox International,Stock,USD,1
+LLY,Lilly (Eli),Stock,USD,1
+LIN,Linde plc,Stock,USD,1
+LYV,Live Nation Entertainment,Stock,USD,1
+LMT,Lockheed Martin,Stock,USD,1
+L,Loews Corporation,Stock,USD,1
+LOW,Lowe's,Stock,USD,1
+LULU,Lululemon Athletica,Stock,USD,1
+LITE,Lumentum,Stock,USD,1
+LYB,LyondellBasell,Stock,USD,1
+MTB,M&T Bank,Stock,USD,1
+MPC,Marathon Petroleum,Stock,USD,1
+MAR,Marriott International,Stock,USD,1
+MRSH,Marsh McLennan,Stock,USD,1
+MLM,Martin Marietta Materials,Stock,USD,1
+MRVL,Marvell Technology,Stock,USD,1
+MAS,Masco,Stock,USD,1
+MA,Mastercard,Stock,USD,1
+MKC,McCormick & Company,Stock,USD,1
+MCD,McDonald's,Stock,USD,1
+MCK,McKesson,Stock,USD,1
+MDT,Medtronic,Stock,USD,1
+MRK,Merck & Co.,Stock,USD,1
+META,Meta Platforms,Stock,USD,1
+MET,MetLife,Stock,USD,1
+MTD,Mettler Toledo,Stock,USD,1
+MGM,MGM Resorts,Stock,USD,1
+MCHP,Microchip Technology,Stock,USD,1
+MU,Micron Technology,Stock,USD,1
+MSFT,Microsoft,Stock,USD,1
+MAA,Mid-America Apartment Communities,Stock,USD,1
+MRNA,Moderna,Stock,USD,1
+MDLZ,Mondelez International,Stock,USD,1
+MPWR,Monolithic Power Systems,Stock,USD,1
+MNST,Monster Beverage,Stock,USD,1
+MCO,Moody's Corporation,Stock,USD,1
+MS,Morgan Stanley,Stock,USD,1
+MOS,Mosaic Company (The),Stock,USD,1
+MSI,Motorola Solutions,Stock,USD,1
+MSCI,MSCI,Stock,USD,1
+NDAQ,"Nasdaq, Inc.",Stock,USD,1
+NTAP,NetApp,Stock,USD,1
+NFLX,Netflix,Stock,USD,1
+NEM,Newmont,Stock,USD,1
+NWSA,News Corp (Class A),Stock,USD,1
+NWS,News Corp (Class B),Stock,USD,1
+NEE,NextEra Energy,Stock,USD,1
+NKE,"Nike, Inc.",Stock,USD,1
+NI,NiSource,Stock,USD,1
+NDSN,Nordson Corporation,Stock,USD,1
+NSC,Norfolk Southern,Stock,USD,1
+NTRS,Northern Trust,Stock,USD,1
+NOC,Northrop Grumman,Stock,USD,1
+NCLH,Norwegian Cruise Line Holdings,Stock,USD,1
+NRG,NRG Energy,Stock,USD,1
+NUE,Nucor,Stock,USD,1
+NVDA,Nvidia,Stock,USD,1
+NVR,"NVR, Inc.",Stock,USD,1
+NXPI,NXP Semiconductors,Stock,USD,1
+ORLY,O'Reilly Automotive,Stock,USD,1
+OXY,Occidental Petroleum,Stock,USD,1
+OKTA,"Okta, Inc.",Stock,USD,1
+ODFL,Old Dominion,Stock,USD,1
+OMC,Omnicom Group,Stock,USD,1
+ON,ON Semiconductor,Stock,USD,1
+OKE,Oneok,Stock,USD,1
+ORCL,Oracle Corporation,Stock,USD,1
+OTIS,Otis Worldwide,Stock,USD,1
+PCAR,Paccar,Stock,USD,1
+PKG,Packaging Corporation of America,Stock,USD,1
+PLTR,Palantir Technologies,Stock,USD,1
+PANW,Palo Alto Networks,Stock,USD,1
+PH,Parker Hannifin,Stock,USD,1
+PAYX,Paychex,Stock,USD,1
+PYPL,PayPal,Stock,USD,1
+PNR,Pentair,Stock,USD,1
+PEP,PepsiCo,Stock,USD,1
+PFE,Pfizer,Stock,USD,1
+PCG,PG&E Corporation,Stock,USD,1
+PM,Philip Morris International,Stock,USD,1
+PSX,Phillips 66,Stock,USD,1
+PNW,Pinnacle West Capital,Stock,USD,1
+PNC,PNC Financial Services,Stock,USD,1
+PPG,PPG Industries,Stock,USD,1
+PPL,PPL Corporation,Stock,USD,1
+PFG,Principal Financial Group,Stock,USD,1
+PG,Procter & Gamble,Stock,USD,1
+PGR,Progressive Corporation,Stock,USD,1
+PLD,Prologis,Stock,USD,1
+PRU,Prudential Financial,Stock,USD,1
+PTC,PTC Inc.,Stock,USD,1
+PEG,Public Service Enterprise Group,Stock,USD,1
+PSA,Public Storage,Stock,USD,1
+PHM,PulteGroup,Stock,USD,1
+Q,Qnity Electronics,Stock,USD,1
+QCOM,Qualcomm,Stock,USD,1
+PWR,Quanta Services,Stock,USD,1
+DGX,Quest Diagnostics,Stock,USD,1
+RL,Ralph Lauren Corporation,Stock,USD,1
+RJF,Raymond James Financial,Stock,USD,1
+RDDT,Reddit,Stock,USD,1
+O,Realty Income,Stock,USD,1
+REG,Regency Centers,Stock,USD,1
+REGN,Regeneron Pharmaceuticals,Stock,USD,1
+RF,Regions Financial Corporation,Stock,USD,1
+RSG,Republic Services,Stock,USD,1
+RMD,ResMed,Stock,USD,1
+RVTY,Revvity,Stock,USD,1
+HOOD,Robinhood Markets,Stock,USD,1
+ROK,Rockwell Automation,Stock,USD,1
+ROL,"Rollins, Inc.",Stock,USD,1
+ROP,Roper Technologies,Stock,USD,1
+ROST,Ross Stores,Stock,USD,1
+RCL,Royal Caribbean Group,Stock,USD,1
+RTX,RTX Corporation,Stock,USD,1
+SPGI,S&P Global,Stock,USD,1
+CRM,Salesforce,Stock,USD,1
+SNDK,Sandisk,Stock,USD,1
+SBAC,SBA Communications,Stock,USD,1
+SLB,Schlumberger,Stock,USD,1
+STX,Seagate Technology,Stock,USD,1
+SRE,Sempra,Stock,USD,1
+NOW,ServiceNow,Stock,USD,1
+SHW,Sherwin-Williams,Stock,USD,1
+SPG,Simon Property Group,Stock,USD,1
+SKYD,Skydance,Stock,USD,1
+SWKS,Skyworks Solutions,Stock,USD,1
+SJM,J.M. Smucker Company (The),Stock,USD,1
+SW,Smurfit Westrock,Stock,USD,1
+SNA,Snap-on,Stock,USD,1
+SOLV,Solventum,Stock,USD,1
+SO,Southern Company,Stock,USD,1
+LUV,Southwest Airlines,Stock,USD,1
+SWK,Stanley Black & Decker,Stock,USD,1
+SBUX,Starbucks,Stock,USD,1
+STT,State Street Corporation,Stock,USD,1
+STLD,Steel Dynamics,Stock,USD,1
+STE,Steris,Stock,USD,1
+SYK,Stryker Corporation,Stock,USD,1
+SMCI,Supermicro,Stock,USD,1
+SYF,Synchrony Financial,Stock,USD,1
+SNPS,Synopsys,Stock,USD,1
+SYY,Sysco,Stock,USD,1
+TMUS,T-Mobile US,Stock,USD,1
+TROW,T. Rowe Price,Stock,USD,1
+TTWO,Take-Two Interactive,Stock,USD,1
+TPR,"Tapestry, Inc.",Stock,USD,1
+TRGP,Targa Resources,Stock,USD,1
+TGT,Target Corporation,Stock,USD,1
+TEL,TE Connectivity,Stock,USD,1
+TDY,Teledyne Technologies,Stock,USD,1
+TER,Teradyne,Stock,USD,1
+TSLA,"Tesla, Inc.",Stock,USD,1
+TXN,Texas Instruments,Stock,USD,1
+TPL,Texas Pacific Land Corporation,Stock,USD,1
+TXT,Textron,Stock,USD,1
+TMO,Thermo Fisher Scientific,Stock,USD,1
+TJX,TJX Companies,Stock,USD,1
+TKO,TKO Group Holdings,Stock,USD,1
+TSCO,Tractor Supply,Stock,USD,1
+TT,Trane Technologies,Stock,USD,1
+TDG,TransDigm Group,Stock,USD,1
+TRV,Travelers Companies (The),Stock,USD,1
+TRMB,Trimble Inc.,Stock,USD,1
+TFC,Truist Financial,Stock,USD,1
+TWLO,Twilio,Stock,USD,1
+TYL,Tyler Technologies,Stock,USD,1
+TSN,Tyson Foods,Stock,USD,1
+USB,U.S. Bancorp,Stock,USD,1
+UBER,Uber,Stock,USD,1
+UDR,"UDR, Inc.",Stock,USD,1
+ULTA,Ulta Beauty,Stock,USD,1
+UNP,Union Pacific Corporation,Stock,USD,1
+UAL,United Airlines Holdings,Stock,USD,1
+UPS,United Parcel Service,Stock,USD,1
+URI,United Rentals,Stock,USD,1
+UNH,UnitedHealth Group,Stock,USD,1
+UHS,Universal Health Services,Stock,USD,1
+VLO,Valero Energy,Stock,USD,1
+VEEV,Veeva Systems,Stock,USD,1
+VTR,Ventas,Stock,USD,1
+VLTO,Veralto,Stock,USD,1
+VRSN,Verisign,Stock,USD,1
+VRSK,Verisk Analytics,Stock,USD,1
+VZ,Verizon,Stock,USD,1
+VRTX,Vertex Pharmaceuticals,Stock,USD,1
+VRT,Vertiv,Stock,USD,1
+VTRS,Viatris,Stock,USD,1
+VICI,Vici Properties,Stock,USD,1
+V,Visa Inc.,Stock,USD,1
+VST,Vistra Corp.,Stock,USD,1
+VMRK,Vivmark Residential,Stock,USD,1
+VMC,Vulcan Materials Company,Stock,USD,1
+VYLR,Vylor,Stock,USD,1
+WRB,W. R. Berkley Corporation,Stock,USD,1
+GWW,W. W. Grainger,Stock,USD,1
+WAB,Wabtec,Stock,USD,1
+WMT,Walmart,Stock,USD,1
+DIS,Walt Disney Company (The),Stock,USD,1
+WM,Waste Management,Stock,USD,1
+WAT,Waters Corporation,Stock,USD,1
+WEC,WEC Energy Group,Stock,USD,1
+WFC,Wells Fargo,Stock,USD,1
+WELL,Welltower,Stock,USD,1
+WST,West Pharmaceutical Services,Stock,USD,1
+WDC,Western Digital,Stock,USD,1
+WY,Weyerhaeuser,Stock,USD,1
+WSM,"Williams-Sonoma, Inc.",Stock,USD,1
+WMB,Williams Companies,Stock,USD,1
+WTW,Willis Towers Watson,Stock,USD,1
+WDAY,"Workday, Inc.",Stock,USD,1
+WYNN,Wynn Resorts,Stock,USD,1
+XEL,Xcel Energy,Stock,USD,1
+XYL,Xylem Inc.,Stock,USD,1
+YUM,Yum! Brands,Stock,USD,1
+ZBRA,Zebra Technologies,Stock,USD,1
+ZBH,Zimmer Biomet,Stock,USD,1
+ZTS,Zoetis,Stock,USD,1
+ARM,Arm Holdings,Stock,USD,1
+ASML,ASML ADR,Stock,USD,1
+AZN,AstraZeneca ADR,Stock,USD,1
+CCEP,Coca-Cola Europacific,Stock,USD,1
+PDD,PDD Holdings,Stock,USD,1
+MELI,MercadoLibre,Stock,USD,1
+TEAM,Atlassian,Stock,USD,1
+ZS,Zscaler,Stock,USD,1
+MDB,MongoDB,Stock,USD,1
+SHOP,Shopify,Stock,USD,1
+BIDU,Baidu ADR,Stock,USD,1
+JD,JD.com ADR,Stock,USD,1
+BABA,Alibaba ADR,Stock,USD,1
+NIO,NIO ADR,Stock,USD,1
+TSM,Taiwan Semiconductor ADR,Stock,USD,1
+SAP,SAP ADR,Stock,USD,1
+NVO,Novo Nordisk ADR,Stock,USD,1
+TM,Toyota ADR,Stock,USD,1
+SONY,Sony ADR,Stock,USD,1
+HSBC,HSBC ADR,Stock,USD,1
+BP,BP ADR,Stock,USD,1
+SHEL,Shell ADR,Stock,USD,1
+RIO,Rio Tinto ADR,Stock,USD,1
+BHP,BHP ADR,Stock,USD,1
+VALE,Vale ADR,Stock,USD,1
+UBS,UBS ADR,Stock,USD,1
+INFY,Infosys ADR,Stock,USD,1
+HDB,HDFC Bank ADR,Stock,USD,1
+IBN,ICICI Bank ADR,Stock,USD,1
+WIT,Wipro ADR,Stock,USD,1
+RDY,Dr Reddys ADR,Stock,USD,1
+MSTR,MicroStrategy,Stock,USD,1
+SOFI,SoFi,Stock,USD,1
+RIVN,Rivian,Stock,USD,1
+LCID,Lucid,Stock,USD,1
+PLUG,Plug Power,Stock,USD,1
+MARA,MARA Holdings,Stock,USD,1
+RIOT,Riot Platforms,Stock,USD,1
+SNOW,Snowflake,Stock,USD,1
+NET,Cloudflare,Stock,USD,1
+DKNG,DraftKings,Stock,USD,1
+RBLX,Roblox,Stock,USD,1
+U,Unity,Stock,USD,1
+AFRM,Affirm,Stock,USD,1
+UPST,Upstart,Stock,USD,1
+SNAP,Snap,Stock,USD,1
+PINS,Pinterest,Stock,USD,1
+SPOT,Spotify,Stock,USD,1
+ROKU,Roku,Stock,USD,1
+DOCU,DocuSign,Stock,USD,1
+GME,GameStop,Stock,USD,1
+AMC,AMC Entertainment,Stock,USD,1
+BB,BlackBerry,Stock,USD,1
+NOK,Nokia ADR,Stock,USD,1
+SIRI,Sirius XM,Stock,USD,1
+AAL,American Airlines,Stock,USD,1
+SOUN,SoundHound,Stock,USD,1
+IONQ,IonQ,Stock,USD,1
+RKLB,Rocket Lab,Stock,USD,1
+ASTS,AST SpaceMobile,Stock,USD,1
+CELH,Celsius,Stock,USD,1
+TTD,Trade Desk,Stock,USD,1
+SPY,SPY ETF,ETF,USD,1
+QQQ,QQQ ETF,ETF,USD,1
+IWM,IWM ETF,ETF,USD,1
+DIA,DIA ETF,ETF,USD,1
+VOO,VOO ETF,ETF,USD,1
+VTI,VTI ETF,ETF,USD,1
+IVV,IVV ETF,ETF,USD,1
+RSP,RSP ETF,ETF,USD,1
+MDY,MDY ETF,ETF,USD,1
+XLK,XLK ETF,ETF,USD,1
+XLF,XLF ETF,ETF,USD,1
+XLE,XLE ETF,ETF,USD,1
+XLV,XLV ETF,ETF,USD,1
+XLY,XLY ETF,ETF,USD,1
+XLP,XLP ETF,ETF,USD,1
+XLI,XLI ETF,ETF,USD,1
+XLB,XLB ETF,ETF,USD,1
+XLU,XLU ETF,ETF,USD,1
+XLRE,XLRE ETF,ETF,USD,1
+XLC,XLC ETF,ETF,USD,1
+SMH,SMH ETF,ETF,USD,1
+SOXX,SOXX ETF,ETF,USD,1
+XBI,XBI ETF,ETF,USD,1
+IBB,IBB ETF,ETF,USD,1
+KRE,KRE ETF,ETF,USD,1
+KBE,KBE ETF,ETF,USD,1
+XHB,XHB ETF,ETF,USD,1
+XRT,XRT ETF,ETF,USD,1
+ITB,ITB ETF,ETF,USD,1
+GDX,GDX ETF,ETF,USD,1
+GDXJ,GDXJ ETF,ETF,USD,1
+SLV,SLV ETF,ETF,USD,1
+GLD,GLD ETF,ETF,USD,1
+IAU,IAU ETF,ETF,USD,1
+USO,USO ETF,ETF,USD,1
+UNG,UNG ETF,ETF,USD,1
+DBC,DBC ETF,ETF,USD,1
+TLT,TLT ETF,ETF,USD,1
+IEF,IEF ETF,ETF,USD,1
+SHY,SHY ETF,ETF,USD,1
+HYG,HYG ETF,ETF,USD,1
+LQD,LQD ETF,ETF,USD,1
+AGG,AGG ETF,ETF,USD,1
+BND,BND ETF,ETF,USD,1
+TIP,TIP ETF,ETF,USD,1
+EEM,EEM ETF,ETF,USD,1
+EFA,EFA ETF,ETF,USD,1
+VWO,VWO ETF,ETF,USD,1
+VEA,VEA ETF,ETF,USD,1
+IEMG,IEMG ETF,ETF,USD,1
+FXI,FXI ETF,ETF,USD,1
+MCHI,MCHI ETF,ETF,USD,1
+EWJ,EWJ ETF,ETF,USD,1
+EWZ,EWZ ETF,ETF,USD,1
+EWG,EWG ETF,ETF,USD,1
+EWU,EWU ETF,ETF,USD,1
+EWY,EWY ETF,ETF,USD,1
+EWT,EWT ETF,ETF,USD,1
+INDA,INDA ETF,ETF,USD,1
+ARKK,ARKK ETF,ETF,USD,1
+TQQQ,TQQQ ETF,ETF,USD,1
+SQQQ,SQQQ ETF,ETF,USD,1
+SPXL,SPXL ETF,ETF,USD,1
+SPXS,SPXS ETF,ETF,USD,1
+SOXL,SOXL ETF,ETF,USD,1
+SOXS,SOXS ETF,ETF,USD,1
+UVXY,UVXY ETF,ETF,USD,1
+VXX,VXX ETF,ETF,USD,1
+SVXY,SVXY ETF,ETF,USD,1
+JEPI,JEPI ETF,ETF,USD,1
+SCHD,SCHD ETF,ETF,USD,1
+VIG,VIG ETF,ETF,USD,1
+VYM,VYM ETF,ETF,USD,1
+IBIT,IBIT ETF,ETF,USD,1
+FBTC,FBTC ETF,ETF,USD,1
+ETHA,ETHA ETF,ETF,USD,1
+BITO,BITO ETF,ETF,USD,1
+ASML.AS,ASML,Stock,EUR,1
+SAP.DE,SAP,Stock,EUR,1
+MC.PA,LVMH,Stock,EUR,1
+OR.PA,L'Oreal,Stock,EUR,1
+RMS.PA,Hermes,Stock,EUR,1
+TTE.PA,TotalEnergies,Stock,EUR,1
+SAN.PA,Sanofi,Stock,EUR,1
+AIR.PA,Airbus,Stock,EUR,1
+SU.PA,Schneider,Stock,EUR,1
+AI.PA,Air Liquide,Stock,EUR,1
+BNP.PA,BNP Paribas,Stock,EUR,1
+CS.PA,AXA,Stock,EUR,1
+EL.PA,EssilorLuxottica,Stock,EUR,1
+SIE.DE,Siemens,Stock,EUR,1
+ALV.DE,Allianz,Stock,EUR,1
+DTE.DE,Deutsche Telekom,Stock,EUR,1
+MBG.DE,Mercedes-Benz,Stock,EUR,1
+BMW.DE,BMW,Stock,EUR,1
+VOW3.DE,Volkswagen,Stock,EUR,1
+BAS.DE,BASF,Stock,EUR,1
+BAYN.DE,Bayer,Stock,EUR,1
+MUV2.DE,Munich Re,Stock,EUR,1
+IFX.DE,Infineon,Stock,EUR,1
+ADS.DE,Adidas,Stock,EUR,1
+DBK.DE,Deutsche Bank,Stock,EUR,1
+RHM.DE,Rheinmetall,Stock,EUR,1
+ENEL.MI,Enel,Stock,EUR,1
+ISP.MI,Intesa Sanpaolo,Stock,EUR,1
+UCG.MI,UniCredit,Stock,EUR,1
+ENI.MI,Eni,Stock,EUR,1
+RACE.MI,Ferrari,Stock,EUR,1
+SAN.MC,Santander,Stock,EUR,1
+IBE.MC,Iberdrola,Stock,EUR,1
+ITX.MC,Inditex,Stock,EUR,1
+BBVA.MC,BBVA,Stock,EUR,1
+INGA.AS,ING,Stock,EUR,1
+PRX.AS,Prosus,Stock,EUR,1
+ADYEN.AS,Adyen,Stock,EUR,1
+NESN.SW,Nestle,Stock,CHF,1
+NOVN.SW,Novartis,Stock,CHF,1
+ROG.SW,Roche,Stock,CHF,1
+UBSG.SW,UBS,Stock,CHF,1
+ZURN.SW,Zurich,Stock,CHF,1
+NOVO-B.CO,Novo Nordisk,Stock,DKK,1
+VOLV-B.ST,Volvo,Stock,SEK,1
+ERIC-B.ST,Ericsson,Stock,SEK,1
+EQNR.OL,Equinor,Stock,NOK,1
+SHEL.L,Shell,Stock,GBp,1
+AZN.L,AstraZeneca,Stock,GBp,1
+HSBA.L,HSBC,Stock,GBp,1
+ULVR.L,Unilever,Stock,GBp,1
+BP.L,BP,Stock,GBp,1
+GSK.L,GSK,Stock,GBp,1
+RIO.L,Rio Tinto,Stock,GBp,1
+DGE.L,Diageo,Stock,GBp,1
+BATS.L,BAT,Stock,GBp,1
+REL.L,RELX,Stock,GBp,1
+LSEG.L,LSE Group,Stock,GBp,1
+BARC.L,Barclays,Stock,GBp,1
+LLOY.L,Lloyds,Stock,GBp,1
+NWG.L,NatWest,Stock,GBp,1
+GLEN.L,Glencore,Stock,GBp,1
+AAL.L,Anglo American,Stock,GBp,1
+RR.L,Rolls-Royce,Stock,GBp,1
+BA.L,BAE Systems,Stock,GBp,1
+VOD.L,Vodafone,Stock,GBp,1
+NG.L,National Grid,Stock,GBp,1
+PRU.L,Prudential,Stock,GBp,1
+TSCO.L,Tesco,Stock,GBp,1
+CPG.L,Compass,Stock,GBp,1
+EXPN.L,Experian,Stock,GBp,1
+ES=F,E-mini S&P 500 (front month),Future,USD,50
+NQ=F,E-mini Nasdaq 100 (front month),Future,USD,20
+YM=F,E-mini Dow (front month),Future,USD,5
+RTY=F,E-mini Russell 2000 (front month),Future,USD,50
+MES=F,Micro E-mini S&P (front month),Future,USD,5
+MNQ=F,Micro E-mini Nasdaq (front month),Future,USD,2
+MYM=F,Micro E-mini Dow (front month),Future,USD,0.5
+M2K=F,Micro E-mini Russell (front month),Future,USD,5
+NKD=F,Nikkei 225 (CME) (front month),Future,USD,5
+ZB=F,US T-Bond (front month),Future,USD,1000
+ZN=F,10Y T-Note (front month),Future,USD,1000
+ZF=F,5Y T-Note (front month),Future,USD,1000
+ZT=F,2Y T-Note (front month),Future,USD,2000
+UB=F,Ultra T-Bond (front month),Future,USD,1000
+TN=F,Ultra 10Y (front month),Future,USD,1000
+GC=F,Gold (front month),Future,USD,100
+MGC=F,Micro Gold (front month),Future,USD,10
+SI=F,Silver (front month),Future,USD,5000
+SIL=F,Micro Silver (front month),Future,USD,1000
+HG=F,Copper (front month),Future,USD,25000
+PL=F,Platinum (front month),Future,USD,50
+PA=F,Palladium (front month),Future,USD,100
+CL=F,WTI Crude (front month),Future,USD,1000
+MCL=F,Micro WTI (front month),Future,USD,100
+QM=F,E-mini Crude (front month),Future,USD,500
+BZ=F,Brent Crude (front month),Future,USD,1000
+NG=F,Natural Gas (front month),Future,USD,10000
+HO=F,Heating Oil (front month),Future,USD,42000
+RB=F,RBOB Gasoline (front month),Future,USD,42000
+ZC=F,Corn (cents) (front month),Future,USD,50
+ZS=F,Soybeans (cents) (front month),Future,USD,50
+ZW=F,Wheat (cents) (front month),Future,USD,50
+KE=F,KC Wheat (cents) (front month),Future,USD,50
+ZM=F,Soybean Meal (front month),Future,USD,100
+ZL=F,Soybean Oil (cents) (front month),Future,USD,600
+ZO=F,Oats (cents) (front month),Future,USD,50
+ZR=F,Rough Rice (front month),Future,USD,2000
+LE=F,Live Cattle (cents) (front month),Future,USD,400
+GF=F,Feeder Cattle (cents) (front month),Future,USD,500
+HE=F,Lean Hogs (cents) (front month),Future,USD,400
+CC=F,Cocoa (front month),Future,USD,10
+KC=F,Coffee (cents) (front month),Future,USD,375
+SB=F,Sugar #11 (cents) (front month),Future,USD,1120
+CT=F,Cotton (cents) (front month),Future,USD,500
+OJ=F,Orange Juice (cents) (front month),Future,USD,150
+DX=F,US Dollar Index (front month),Future,USD,1000
+6E=F,Euro FX (front month),Future,USD,125000
+6B=F,British Pound (front month),Future,USD,62500
+6J=F,Japanese Yen (front month),Future,USD,12500000
+6A=F,Australian Dollar (front month),Future,USD,100000
+6C=F,Canadian Dollar (front month),Future,USD,100000
+6S=F,Swiss Franc (front month),Future,USD,125000
+6N=F,New Zealand Dollar (front month),Future,USD,100000
+6M=F,Mexican Peso (front month),Future,USD,500000
+BTC=F,Bitcoin (CME) (front month),Future,USD,5
+MBT=F,Micro Bitcoin (front month),Future,USD,0.1
+ETH=F,Ether (CME) (front month),Future,USD,50
+^GSPC,S&P 500,Index,,1
+^NDX,Nasdaq 100,Index,,1
+^IXIC,Nasdaq Composite,Index,,1
+^DJI,Dow Jones,Index,,1
+^RUT,Russell 2000,Index,,1
+^VIX,VIX,Index,,1
+^SOX,PHLX Semiconductor,Index,,1
+^FTSE,FTSE 100,Index,,1
+^GDAXI,DAX,Index,,1
+^FCHI,CAC 40,Index,,1
+^STOXX50E,Euro Stoxx 50,Index,,1
+^SSMI,SMI,Index,,1
+^AEX,AEX,Index,,1
+^IBEX,IBEX 35,Index,,1
+^OMX,OMXS30,Index,,1
+^N225,Nikkei 225,Index,,1
+^HSI,Hang Seng,Index,,1
+^HSCE,HSCEI,Index,,1
+000001.SS,Shanghai Composite,Index,,1
+^KS11,KOSPI,Index,,1
+^TWII,Taiwan Weighted,Index,,1
+^AXJO,ASX 200,Index,,1
+^NSEI,Nifty 50,Index,,1
+^BSESN,Sensex,Index,,1
+^NSEBANK,Nifty Bank,Index,,1
+^GSPTSE,TSX,Index,,1
+^BVSP,Bovespa,Index,,1
+EURUSD=X,EUR/USD,Currency,USD,1
+GBPUSD=X,GBP/USD,Currency,USD,1
+USDJPY=X,USD/JPY,Currency,JPY,1
+USDCHF=X,USD/CHF,Currency,CHF,1
+AUDUSD=X,AUD/USD,Currency,USD,1
+USDCAD=X,USD/CAD,Currency,CAD,1
+NZDUSD=X,NZD/USD,Currency,USD,1
+EURGBP=X,EUR/GBP,Currency,GBP,1
+EURJPY=X,EUR/JPY,Currency,JPY,1
+EURCHF=X,EUR/CHF,Currency,CHF,1
+GBPJPY=X,GBP/JPY,Currency,JPY,1
+USDINR=X,USD/INR,Currency,INR,1
+USDCNH=X,USD/CNH,Currency,CNH,1
+USDHKD=X,USD/HKD,Currency,HKD,1
+USDSGD=X,USD/SGD,Currency,SGD,1
+USDSEK=X,USD/SEK,Currency,SEK,1
+USDNOK=X,USD/NOK,Currency,NOK,1
+NOKSEK=X,NOK/SEK,Currency,SEK,1
+EURSEK=X,EUR/SEK,Currency,SEK,1
+EURNOK=X,EUR/NOK,Currency,NOK,1
+USDMXN=X,USD/MXN,Currency,MXN,1
+USDZAR=X,USD/ZAR,Currency,ZAR,1
+USDTRY=X,USD/TRY,Currency,TRY,1
+BTC-USD,Bitcoin spot,Crypto,USD,1
+ETH-USD,Ether spot,Crypto,USD,1

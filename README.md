@@ -12,7 +12,9 @@ GitHub Actions (every ~10 min) ──> fetch_prices.py (Yahoo via yfinance)
 ## Files
 | File | What it does |
 |---|---|
-| `symbols.csv` | The instrument list. **Edit this to add/remove symbols.** |
+| `symbols.csv` | The client's own instruments (always listed first, `List` = Client). **Edit this to add/remove client symbols.** |
+| `universe.csv` | Wider market list (`List` = Market): S&P 500 + other active US stocks, major ETFs, Europe/UK large caps, ~57 front-month futures, indices, FX |
+| `options_universe.csv` | Most-traded options (top volume, next 2 expiries) on 30 active underlyings — rebuilt every Monday by `build_options.py` |
 | `fetch_prices.py` | Downloads prices and writes `prices.csv` |
 | `.github/workflows/update-prices.yml` | Runs the script every 10 min and publishes to the `data` branch |
 | `Client_Prices.xlsx` | Excel template: Positions (client view), Prices (auto-filled), Setup (instructions) |
