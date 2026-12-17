@@ -8,6 +8,9 @@ on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:          # lets you start it by hand from the Actions tab
+  push:                       # restart straight away when code or symbol lists change
+    branches: [main]
+    paths: ["symbols.csv", "universe.csv", "fetch_prices.py", ".github/workflows/update-prices.yml"]
 
 permissions:
   contents: write
