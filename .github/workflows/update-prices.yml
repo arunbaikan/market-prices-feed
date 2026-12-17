@@ -1,9 +1,13 @@
 name: Update prices
 
+# GitHub often skips or delays scheduled runs on free accounts, so each run keeps
+# itself alive for ~5.5 hours and refreshes prices every 10 minutes. A newer
+# scheduled run replaces the running one, so coverage stays continuous even when
+# GitHub only fires the schedule every few hours.
 on:
   schedule:
-    - cron: "*/10 * * * *"   # every 10 minutes (GitHub may run it a few minutes late)
-  workflow_dispatch:          # lets you run it by hand from the Actions tab
+    - cron: "*/15 * * * *"
+  workflow_dispatch:          # lets you start it by hand from the Actions tab
 
 permissions:
   contents: write
@@ -15,7 +19,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 345
     steps:
       - uses: actions/checkout@v4
 
@@ -26,17 +30,31 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - run: python fetch_prices.py
-
-      # Publish prices.csv to a separate "data" branch as a single commit,
+      # Publishes prices.csv to a separate "data" branch as a single commit,
       # so the main branch history stays clean.
-      - name: Publish to data branch
+      - name: Refresh prices every 10 minutes for ~5.5 hours
+        env:
+          PUSH_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
         run: |
-          mkdir /tmp/out && cp prices.csv /tmp/out/
-          cd /tmp/out
-          git init -q -b data
-          git config user.name  "price-bot"
-          git config user.email "price-bot@users.noreply.github.com"
-          git add prices.csv
-          git commit -q -m "prices $(date -u +'%Y-%m-%d %H:%M UTC')"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
+          publish() {
+            rm -rf /tmp/out && mkdir /tmp/out && cp prices.csv /tmp/out/
+            (cd /tmp/out
+             git init -q -b data
+             git config user.name  "price-bot"
+             git config user.email "price-bot@users.noreply.github.com"
+             git add prices.csv
+             git commit -q -m "prices $(date -u +'%Y-%m-%d %H:%M UTC')"
+             git push -q -f "$PUSH_URL" data)
+          }
+          end=$((SECONDS + 330*60))
+          while [ $SECONDS -lt $end ]; do
+            start=$SECONDS
+            git pull -q --ff-only || true          # pick up symbol list changes
+            if python fetch_prices.py && publish; then
+              echo "published at $(date -u +%H:%M) UTC"
+            else
+              echo "run failed at $(date -u +%H:%M) UTC - keeping last good prices"
+            fi
+            wait=$(( 600 - (SECONDS - start) )); [ $wait -lt 60 ] && wait=60
+            sleep $wait
+          done
