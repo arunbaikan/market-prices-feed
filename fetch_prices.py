@@ -15,11 +15,11 @@ import yfinance as yf
 
 HERE = Path(__file__).resolve().parent
 SYMBOLS_FILE = HERE / "symbols.csv"          # client's own list (always first)
-UNIVERSE_FILES = [HERE / "universe.csv", HERE / "options_universe.csv"]  # wider market list
+UNIVERSE_FILES = [HERE / "universe.csv", HERE / "stocks_universe.csv", HERE / "options_universe.csv"]  # wider market list
 BATCH = 150
 OUTPUT_FILE = HERE / "prices.csv"
 COLUMNS = ["Symbol", "Name", "Type", "Currency", "Multiplier", "Bloomberg", "Source", "Last", "PrevClose",
-           "Change", "ChangePct", "DayHigh", "DayLow", "PriceDate", "UpdatedUTC", "Status", "List"]
+           "Change", "ChangePct", "DayHigh", "DayLow", "Volume", "PriceDate", "UpdatedUTC", "Status", "List"]
 
 
 def load_symbols(path=SYMBOLS_FILE):
@@ -99,6 +99,7 @@ def build_rows(symbols, data):
             row.update(Last=round(last, 6),
                        DayHigh=round(float(df["High"].iloc[-1]), 6),
                        DayLow=round(float(df["Low"].iloc[-1]), 6),
+                       Volume=(int(df["Volume"].iloc[-1]) if "Volume" in df and pd.notna(df["Volume"].iloc[-1]) else ""),
                        PriceDate=df.index[-1].strftime("%Y-%m-%d"),
                        Status=status)
             if prev:
