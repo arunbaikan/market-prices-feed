@@ -62,6 +62,37 @@ def load_all():
     return rows
 
 
+import re
+
+MONTHS = "FGHJKMNQUVXZ"
+# Contract months that trade actively, per root. Anything not listed rolls quarterly (H M U Z).
+CYCLES = {
+    "CL": MONTHS, "NG": MONTHS, "QM": MONTHS, "MCL": MONTHS, "BZ": MONTHS, "HO": MONTHS, "RB": MONTHS,
+    "GC": "GJMQVZ", "MGC": "GJMQVZ",
+    "SI": "HKNUZ", "SIL": "HKNUZ", "HG": "HKNUZ", "ZC": "HKNUZ", "ZW": "HKNUZ", "KE": "HKNUZ",
+    "ZS": "FHKNQUX", "PL": "FJNV",
+}
+ROLL_EXCHANGES = {"CME", "CBT", "NYM", "CMX", "NYB"}
+STALE_DAYS = 3   # roll when the next contract has prices at least this many days newer
+
+
+def next_contracts(symbol, n=2):
+    """ESZ26.CME -> ['ESH27.CME', 'ESM27.CME'] (only for US exchanges Yahoo carries)."""
+    m = re.fullmatch(r"([A-Z0-9]+?)([FGHJKMNQUVXZ])(\d{2})\.([A-Z]+)", symbol)
+    if not m or m.group(4) not in ROLL_EXCHANGES:
+        return []
+    root, mon, yy, exch = m.group(1), m.group(2), int(m.group(3)), m.group(4)
+    cycle = CYCLES.get(root, "HMUZ")
+    out, i, y = [], MONTHS.index(mon), yy
+    while len(out) < n:
+        i += 1
+        if i == 12:
+            i, y = 0, y + 1
+        if MONTHS[i] in cycle:
+            out.append(f"{root}{MONTHS[i]}{y:02d}.{exch}")
+    return out
+
+
 def bars_for(data, ticker):
     if data is None or data.empty:
         return None
@@ -86,6 +117,12 @@ def build_rows(symbols, data):
                    Currency=s.get("Currency", ""), Multiplier=s.get("Multiplier", ""),
                    Bloomberg=s.get("Bloomberg", ""), UpdatedUTC=now)
         df, status, source = bars_for(data, s["Symbol"]), "OK", s["Symbol"]
+        # Automatic roll: if a later contract has clearly newer prices, the listed one has expired.
+        for nxt in next_contracts(s["Symbol"]) if s.get("Type") == "Future" else []:
+            ndf = bars_for(data, nxt)
+            if ndf is not None and (df is None or (ndf.index[-1] - df.index[-1]).days >= STALE_DAYS):
+                df, source, status = ndf, nxt, f"ROLLED to {nxt.split('.')[0]}"
+                break
         fb = (s.get("Fallback") or "").strip()
         if df is None and fb:
             df, source = bars_for(data, fb), fb
@@ -121,10 +158,21 @@ def main():
     if not symbols:
         sys.exit("symbols.csv has no symbols")
     tickers = {s["Symbol"] for s in symbols} | {s["Fallback"].strip() for s in symbols if (s.get("Fallback") or "").strip()}
+    tickers |= {n for s in symbols if s.get("Type") == "Future" for n in next_contracts(s["Symbol"])}
     data = download(sorted(tickers))
     rows = build_rows(symbols, data)
+    # Old (rolled-from) client symbols keep working in existing spreadsheets: same prices, marked as rolled.
+    aliases = []
+    for s, r in zip(symbols, rows):
+        prev = (s.get("Previous") or "").strip()
+        if s.get("List") == "Client" and prev:
+            a = dict(r, Symbol=prev, List="Client (old symbol)")
+            if a["Status"] == "OK":
+                a["Status"] = f"ROLLED to {r['Source'].split('.')[0]}"
+            aliases.append(a)
+    rows = rows[:len([s for s in symbols if s.get("List") == "Client"])] + aliases + rows[len([s for s in symbols if s.get("List") == "Client"]):]
     write_csv(rows)
-    ok = sum(r["Status"].startswith(("OK", "PROXY")) for r in rows)
+    ok = sum(r["Status"].startswith(("OK", "PROXY", "ROLLED")) for r in rows)
     print(f"Wrote {len(rows)} rows ({ok} OK) to {OUTPUT_FILE.name}")
     for r in rows:
         if r["Status"] != "OK" and (r["List"] == "Client" or r["Status"] == "NO DATA"):
