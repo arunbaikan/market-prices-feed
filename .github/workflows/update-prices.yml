@@ -49,6 +49,8 @@ jobs:
              git commit -q -m "prices $(date -u +'%Y-%m-%d %H:%M UTC')"
              git push -q -f "$PUSH_URL" data)
           }
+          # start from the last published prices, so failed symbols keep their last good value
+          curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/data/prices.csv" -o prices.csv || true
           end=$((SECONDS + 330*60))
           while [ $SECONDS -lt $end ]; do
             start=$SECONDS

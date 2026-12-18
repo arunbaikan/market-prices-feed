@@ -32,23 +32,65 @@ def load_symbols(path=SYMBOLS_FILE):
     return rows
 
 
-def download(tickers):
-    """Daily bars for the last few days (today's bar updates intraday), in batches."""
+def _batch(chunk):
+    df = yf.download(chunk, period="7d", interval="1d", group_by="ticker",
+                     auto_adjust=False, threads=True, progress=False)
+    if df is None or df.empty:
+        return None
+    if not isinstance(df.columns, pd.MultiIndex):  # single-ticker batch
+        df = pd.concat({chunk[0]: df}, axis=1)
+    return df
+
+
+def _got(df):
+    """Tickers in a downloaded frame that actually have a Close price."""
+    if df is None or df.empty:
+        return set()
+    return {t for t in df.columns.get_level_values(0).unique()
+            if "Close" in df[t] and df[t]["Close"].notna().any()}
+
+
+def download(tickers, priority=()):
+    """Daily bars for the last few days (today's bar updates intraday).
+
+    Priority tickers (the client's) go first in their own batch. Tickers that come
+    back empty are retried in smaller batches after a pause, because Yahoo often
+    drops whole batches when it is busy.
+    """
     import time
-    parts = []
-    for i in range(0, len(tickers), BATCH):
-        chunk = tickers[i:i + BATCH]
-        try:
-            df = yf.download(chunk, period="7d", interval="1d", group_by="ticker",
-                             auto_adjust=False, threads=True, progress=False)
-            if df is not None and not df.empty:
-                if not isinstance(df.columns, pd.MultiIndex):  # single-ticker batch
-                    df = pd.concat({chunk[0]: df}, axis=1)
-                parts.append(df)
-        except Exception as e:
-            print(f"batch {i // BATCH + 1} failed: {e}")
-        time.sleep(1)
+    first = [t for t in tickers if t in set(priority)]
+    rest = [t for t in tickers if t not in set(priority)]
+    parts, have = [], set()
+    plan = [first[i:i + 60] for i in range(0, len(first), 60)] + \
+           [rest[i:i + BATCH] for i in range(0, len(rest), BATCH)]
+    for attempt, size, pause in ((0, None, 1), (1, 40, 5), (2, 15, 10)):
+        if attempt:
+            missing = [t for t in tickers if t not in have]
+            if not missing:
+                break
+            time.sleep(pause)
+            plan = [missing[i:i + size] for i in range(0, len(missing), size)]
+            print(f"retry {attempt}: {len(missing)} tickers in batches of {size}")
+        for chunk in plan:
+            try:
+                df = _batch(chunk)
+                got = _got(df) - have
+                if got:
+                    parts.append(df[sorted(got)] if isinstance(df.columns, pd.MultiIndex) else df)
+                    have |= got
+            except Exception as e:
+                print(f"batch of {len(chunk)} failed: {e}")
+            time.sleep(1)
     return pd.concat(parts, axis=1) if parts else pd.DataFrame()
+
+
+def load_previous(path=OUTPUT_FILE):
+    """Last published prices, used to fill symbols that fail this run."""
+    try:
+        with open(path, newline="", encoding="utf-8") as f:
+            return {r["Symbol"]: r for r in csv.DictReader(f) if r.get("Last")}
+    except (OSError, KeyError):
+        return {}
 
 
 def load_all():
@@ -167,8 +209,19 @@ def main():
         sys.exit("symbols.csv has no symbols")
     tickers = {s["Symbol"] for s in symbols} | {s["Fallback"].strip() for s in symbols if (s.get("Fallback") or "").strip()}
     tickers |= {n for s in symbols if s.get("Type") == "Future" for n in next_contracts(s["Symbol"])}
-    data = download(sorted(tickers))
+    priority = {s["Symbol"] for s in symbols if s.get("List") == "Client"}
+    priority |= {s["Fallback"].strip() for s in symbols if s.get("List") == "Client" and (s.get("Fallback") or "").strip()}
+    priority |= {n for s in symbols if s.get("List") == "Client" and s.get("Type") == "Future" for n in next_contracts(s["Symbol"])}
+    previous = load_previous()
+    data = download(sorted(tickers), priority)
     rows = build_rows(symbols, data)
+    # Keep the last good price for anything that failed this run, clearly marked.
+    for r in rows:
+        old = previous.get(r["Symbol"])
+        if r["Status"] == "NO DATA" and old:
+            keep = {k: old.get(k, "") for k in ("Source", "Last", "PrevClose", "Change", "ChangePct",
+                                                 "DayHigh", "DayLow", "Volume", "PriceDate")}
+            r.update(keep, Status=f"STALE - last good {old.get('UpdatedUTC', '')[:16]} UTC")
     # Old (rolled-from) client symbols keep working in existing spreadsheets: same prices, marked as rolled.
     aliases = []
     for s, r in zip(symbols, rows):
@@ -181,9 +234,11 @@ def main():
     rows = rows[:len([s for s in symbols if s.get("List") == "Client"])] + aliases + rows[len([s for s in symbols if s.get("List") == "Client"]):]
     write_csv(rows)
     ok = sum(r["Status"].startswith(("OK", "PROXY", "ROLLED")) for r in rows)
+    stale = sum(r["Status"].startswith("STALE") for r in rows)
+    print(f"{stale} rows kept from the previous run (STALE)")
     print(f"Wrote {len(rows)} rows ({ok} OK) to {OUTPUT_FILE.name}")
     for r in rows:
-        if r["Status"] != "OK" and (r["List"] == "Client" or r["Status"] == "NO DATA"):
+        if r["List"] == "Client" and r["Status"] != "OK":
             print(f"  {r['Status']}: {r['Symbol']} -> {r['Source']}")
     if ok == 0:
         sys.exit("No prices fetched - Yahoo may be blocking or symbols are wrong")

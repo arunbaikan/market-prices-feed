@@ -91,7 +91,7 @@ ROOTS = {
     "BTC": ("CME", ALL, 5, "Bitcoin (CME)", "", ""),
     "ETH": ("CME", ALL, 50, "Ether (CME)", "", ""),
 }
-CONTRACTS_AHEAD = 4
+CONTRACTS_AHEAD = 3
 
 
 def futures_bbg(root, month_code, yy):
