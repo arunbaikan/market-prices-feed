@@ -12,6 +12,7 @@ GitHub Actions (every ~10 min) ──> fetch_prices.py (Yahoo via yfinance)
 ## Files
 | File | What it does |
 |---|---|
+| `catalog.py` | Futures catalog: the next 4 contract months for ~65 US futures roots (moves forward automatically), plus Bloomberg-style tickers for every row |
 | `symbols.csv` | The client's own instruments (always listed first, `List` = Client). **Edit this to add/remove client symbols.** |
 | `universe.csv` | Wider market list (`List` = Market): S&P 500 + other active US stocks, major ETFs, Europe/UK large caps, ~57 front-month futures, indices, FX |
 | `options_universe.csv` | Most-traded options (top volume, next 2 expiries) on 30 active underlyings — rebuilt every Monday by `build_options.py` |
@@ -43,3 +44,8 @@ GitHub Actions (every ~10 min) ──> fetch_prices.py (Yahoo via yfinance)
 - GitHub may delay scheduled runs by a few minutes. Scheduled workflows pause after 60 days without
   repo activity — GitHub emails you; click "Enable" in the Actions tab to resume.
 - Raw GitHub files are cached ~5 min, so total lag is typically 15–30 min.
+
+## Using new tickers in Excel
+Type either the feed symbol (`ESH27.CME`, `AAPL`, `RELIANCE.NS`) or the Bloomberg ticker
+(`ESH7 Index`, `C H7 Comdty`, `AAPL US Equity`, `NVDA US 02/19/27 C170 Equity`) in column A of Positions.
+Leave Multiplier blank to use the feed's contract size. Anything showing NOT IN FEED needs adding to `symbols.csv`.

@@ -13,6 +13,8 @@ from pathlib import Path
 import pandas as pd
 import yfinance as yf
 
+from catalog import bloomberg_for, generate_futures
+
 HERE = Path(__file__).resolve().parent
 SYMBOLS_FILE = HERE / "symbols.csv"          # client's own list (always first)
 UNIVERSE_FILES = [HERE / "universe.csv", HERE / "stocks_universe.csv", HERE / "options_universe.csv"]  # wider market list
@@ -54,11 +56,17 @@ def load_all():
     rows, seen = [], set()
     for r in load_symbols():
         r["List"] = "Client"; rows.append(r); seen.add(r["Symbol"])
+    for r in generate_futures():                      # next contract months for ~65 futures roots
+        if r["Symbol"] not in seen:
+            r["List"] = "Market"; rows.append(r); seen.add(r["Symbol"])
     for p in UNIVERSE_FILES:
         if p.exists():
             for r in load_symbols(p):
                 if r["Symbol"] not in seen:
                     r["List"] = "Market"; rows.append(r); seen.add(r["Symbol"])
+    for r in rows:                                    # Bloomberg-style ticker so Excel accepts either form
+        if not (r.get("Bloomberg") or "").strip():
+            r["Bloomberg"] = bloomberg_for(r["Symbol"], r.get("Type", ""))
     return rows
 
 

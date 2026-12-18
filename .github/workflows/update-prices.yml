@@ -10,7 +10,7 @@ on:
   workflow_dispatch:          # lets you start it by hand from the Actions tab
   push:                       # restart straight away when code or symbol lists change
     branches: [main]
-    paths: ["symbols.csv", "universe.csv", "fetch_prices.py", "requirements.txt", ".github/workflows/update-prices.yml"]
+    paths: ["symbols.csv", "universe.csv", "fetch_prices.py", "catalog.py", "requirements.txt", ".github/workflows/update-prices.yml"]
 
 permissions:
   contents: write
