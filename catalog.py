@@ -147,3 +147,53 @@ def bloomberg_for(symbol, typ):
         if code:
             return f"{base.replace('-', '/')} {code} Equity"
     return ""
+
+
+# ---------------------------------------------------------------- requests
+BBG_EXCH = {v: k for k, v in EXCH_BBG.items()}
+BBG_FUT = {(spec[4], spec[5]): root for root, spec in ROOTS.items() if spec[4]}
+
+
+def from_request(text, today=None):
+    """Turn a ticker typed in Excel (Bloomberg or feed style) into a feed row, or None.
+
+    'ESM7 Index' -> ESM27.CME, 'C K7 Comdty' -> ZCK27.CBT, 'AAPL US Equity' -> AAPL,
+    'NVDA US 02/19/27 C170 Equity' -> NVDA270219C00170000, 'EURUSD Curncy' -> EURUSD=X,
+    anything else is taken as a feed symbol as typed (e.g. TSLA, BP.L, GC=F).
+    """
+    t = " ".join(str(text).split())
+    if not t or len(t) > 40 or not re.fullmatch(r"[A-Za-z0-9 ./=^&:_-]+", t):
+        return None
+    up = t.upper()
+    row = {"Bloomberg": t, "Name": t, "Currency": "", "Multiplier": 1, "Type": "Stock"}
+    m = re.fullmatch(r"([A-Z]{1,6}) US (\d{1,2})/(\d{1,2})/(\d{2}) ([CP])(\d+(?:\.\d+)?) EQUITY", up)
+    if m:
+        strike = round(float(m.group(6)) * 1000)
+        sym = f"{m.group(1)}{m.group(4)}{int(m.group(2)):02d}{int(m.group(3)):02d}{m.group(5)}{strike:08d}"
+        return dict(row, Symbol=sym, Type="Option", Currency="USD", Multiplier=100)
+    m = re.fullmatch(r"(.+?) ([A-Z]{2}) EQUITY", up)
+    if m and m.group(2) in BBG_EXCH:
+        return dict(row, Symbol=m.group(1).replace("/", "-").rstrip("-") + BBG_EXCH[m.group(2)])
+    m = re.fullmatch(r"([A-Z]{3})([A-Z]{3}) CURNCY", up)
+    if m:
+        return dict(row, Symbol=f"{m.group(1)}{m.group(2)}=X", Type="Currency", Currency=m.group(2))
+    m = re.fullmatch(r"([A-Z0-9]{1,4}) ?([FGHJKMNQUVXZ])(\d) (INDEX|COMDTY|CURNCY)", up)
+    if m:
+        key = {"INDEX": "Index", "COMDTY": "Comdty", "CURNCY": "Curncy"}[m.group(4)]
+        root = BBG_FUT.get((m.group(1), key))
+        if root:
+            today = today or date.today()
+            yy = (today.year % 100) // 10 * 10 + int(m.group(3))
+            if yy < today.year % 100 - 1:
+                yy += 10
+            exch, _c, mult, name = ROOTS[root][:4]
+            mon = MONTHS.index(m.group(2))
+            return dict(row, Symbol=f"{root}{m.group(2)}{yy:02d}.{exch}", Type="Future", Currency="USD",
+                        Multiplier=mult, Name=f"{name} {MONTH_NAMES[mon]}{yy:02d}")
+        return None
+    if " " in up:
+        return None
+    typ = "Future" if up.endswith("=F") or re.fullmatch(r".+[FGHJKMNQUVXZ]\d{2}\.[A-Z]+", up) else \
+          "Currency" if up.endswith("=X") else "Index" if up.startswith("^") else "Stock"
+    mult = ROOTS.get(up[:-2], (0, 0, 1))[2] if up.endswith("=F") else 1
+    return dict(row, Symbol=up, Type=typ, Multiplier=mult, Bloomberg=t if t != up else "")

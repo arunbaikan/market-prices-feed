@@ -13,10 +13,11 @@ from pathlib import Path
 import pandas as pd
 import yfinance as yf
 
-from catalog import bloomberg_for, generate_futures
+from catalog import bloomberg_for, from_request, generate_futures
 
 HERE = Path(__file__).resolve().parent
 SYMBOLS_FILE = HERE / "symbols.csv"          # client's own list (always first)
+REQUESTS_FILE = HERE / "requests.csv"        # tickers typed in Excel that were not in the feed
 UNIVERSE_FILES = [HERE / "universe.csv", HERE / "stocks_universe.csv", HERE / "options_universe.csv"]  # wider market list
 BATCH = 150
 OUTPUT_FILE = HERE / "prices.csv"
@@ -93,11 +94,39 @@ def load_previous(path=OUTPUT_FILE):
         return {}
 
 
+extra_bbg = {}
+
+
+def load_requests(path=REQUESTS_FILE):
+    """Ticker requests downloaded from the request service (one per line, header optional)."""
+    try:
+        with open(path, newline="", encoding="utf-8") as f:
+            out = []
+            for row in csv.reader(f):
+                if row and row[-1].strip() and row[-1].strip().lower() != "ticker":
+                    out.append(row[-1].strip())
+            return out[-500:]
+    except OSError:
+        return []
+
+
 def load_all():
-    """Client symbols first, then universe files; duplicates skipped."""
+    """Client symbols first, then requests, then the market lists; duplicates skipped."""
     rows, seen = [], set()
     for r in load_symbols():
         r["List"] = "Client"; rows.append(r); seen.add(r["Symbol"])
+    for t in load_requests():                         # tickers the client typed that weren't in the feed
+        r = from_request(t)
+        if r and r["Symbol"] not in seen:
+            r["List"] = "Requested"; rows.append(r); seen.add(r["Symbol"])
+        elif r is None and t.strip() and len(t) <= 40:
+            bad = " ".join(t.split())
+            if bad not in seen:
+                rows.append({"Symbol": bad, "Name": bad, "Type": "", "Currency": "", "Bloomberg": bad,
+                             "List": "Requested", "Unrecognised": True}); seen.add(bad)
+        elif r and r.get("Bloomberg"):
+            # already in the feed under another spelling: remember the typed form too
+            extra_bbg.setdefault(r["Symbol"], set()).add(r["Bloomberg"])
     for r in generate_futures():                      # next contract months for ~65 futures roots
         if r["Symbol"] not in seen:
             r["List"] = "Market"; rows.append(r); seen.add(r["Symbol"])
@@ -207,9 +236,9 @@ def main():
     symbols = load_all()
     if not symbols:
         sys.exit("symbols.csv has no symbols")
-    tickers = {s["Symbol"] for s in symbols} | {s["Fallback"].strip() for s in symbols if (s.get("Fallback") or "").strip()}
+    tickers = {s["Symbol"] for s in symbols if not s.get("Unrecognised")} | {s["Fallback"].strip() for s in symbols if (s.get("Fallback") or "").strip()}
     tickers |= {n for s in symbols if s.get("Type") == "Future" for n in next_contracts(s["Symbol"])}
-    priority = {s["Symbol"] for s in symbols if s.get("List") == "Client"}
+    priority = {s["Symbol"] for s in symbols if s.get("List") in ("Client", "Requested")}
     priority |= {s["Fallback"].strip() for s in symbols if s.get("List") == "Client" and (s.get("Fallback") or "").strip()}
     priority |= {n for s in symbols if s.get("List") == "Client" and s.get("Type") == "Future" for n in next_contracts(s["Symbol"])}
     previous = load_previous()
@@ -232,6 +261,18 @@ def main():
                 a["Status"] = f"ROLLED to {r['Source'].split('.')[0]}"
             aliases.append(a)
     rows = rows[:len([s for s in symbols if s.get("List") == "Client"])] + aliases + rows[len([s for s in symbols if s.get("List") == "Client"]):]
+    for r in rows:
+        if r["List"] == "Requested" and r["Status"] == "NO DATA":
+            r["Status"] = "NOT AVAILABLE in free data"
+    unrecognised = {s_["Symbol"] for s_ in symbols if s_.get("Unrecognised")}
+    for r in rows:
+        if r["List"] == "Requested" and r["Symbol"] in unrecognised:
+            r["Status"] = "NOT RECOGNISED - check ticker"
+    # typed spellings of symbols that were already in the feed: add alias rows so Excel finds them
+    for r in list(rows):
+        for b in extra_bbg.get(r["Symbol"], ()):
+            if b != r.get("Bloomberg"):
+                rows.append(dict(r, Bloomberg=b, List="Requested (alias)"))
     write_csv(rows)
     ok = sum(r["Status"].startswith(("OK", "PROXY", "ROLLED")) for r in rows)
     stale = sum(r["Status"].startswith("STALE") for r in rows)

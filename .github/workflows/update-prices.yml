@@ -55,6 +55,10 @@ jobs:
           while [ $SECONDS -lt $end ]; do
             start=$SECONDS
             git pull -q --ff-only || true          # pick up symbol list changes
+            # tickers typed in Excel that were not in the feed (request service URL in requests_source.txt)
+            if [ -s requests_source.txt ]; then
+              curl -fsSL -m 30 "$(head -1 requests_source.txt)" -o requests.csv || echo "request list unavailable"
+            fi
             if python fetch_prices.py && publish; then
               echo "published at $(date -u +%H:%M) UTC"
             else

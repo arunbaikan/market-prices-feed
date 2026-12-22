@@ -49,3 +49,9 @@ GitHub Actions (every ~10 min) ──> fetch_prices.py (Yahoo via yfinance)
 Type either the feed symbol (`ESH27.CME`, `AAPL`, `RELIANCE.NS`) or the Bloomberg ticker
 (`ESH7 Index`, `C H7 Comdty`, `AAPL US Equity`, `NVDA US 02/19/27 C170 Equity`) in column A of Positions.
 Leave Multiplier blank to use the feed's contract size. Anything showing NOT IN FEED needs adding to `symbols.csv`.
+
+## Automatic requests for new tickers
+`request_service.gs` is a Google Apps Script web app. Put its /exec URL in `requests_source.txt` (one line)
+and in the Excel Setup sheet (cell C2). Any ticker typed on Positions that is not in the feed is sent to it;
+the feed reads the request list every 10 minutes, converts Bloomberg-style tickers, and prices them.
+Excel shows UPDATING meanwhile; NOT RECOGNISED = ticker format not understood; NOT AVAILABLE = not in the free data.

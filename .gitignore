@@ -1,2 +1,3 @@
-__pycache__/
 prices.csv
+requests.csv
+__pycache__/
