@@ -8,12 +8,18 @@ on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:          # lets you start it by hand from the Actions tab
+    inputs:
+      minutes:
+        description: "How long this run keeps refreshing, in minutes (330 = about 5.5 hours)"
+        required: false
+        default: "330"
   push:                       # restart straight away when code or symbol lists change
     branches: [main]
     paths: ["symbols.csv", "universe.csv", "fetch_prices.py", "catalog.py", "requirements.txt", ".github/workflows/update-prices.yml"]
 
 permissions:
   contents: write
+  actions: write              # lets a finished run start the next one
 
 concurrency:
   group: update-prices
@@ -38,6 +44,7 @@ jobs:
       - name: Refresh prices every 10 minutes for ~5.5 hours
         env:
           PUSH_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          MINUTES: ${{ inputs.minutes || '330' }}
         run: |
           publish() {
             rm -rf /tmp/out && mkdir /tmp/out && cp prices.csv /tmp/out/
@@ -51,7 +58,8 @@ jobs:
           }
           # start from the last published prices, so failed symbols keep their last good value
           curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/data/prices.csv" -o prices.csv || true
-          end=$((SECONDS + 330*60))
+          m=${MINUTES//[^0-9]/}; [ -z "$m" ] && m=330
+          end=$((SECONDS + m*60))
           while [ $SECONDS -lt $end ]; do
             start=$SECONDS
             git pull -q --ff-only || true          # pick up symbol list changes
@@ -67,3 +75,11 @@ jobs:
             wait=$(( 600 - (SECONDS - start) )); [ $wait -lt 60 ] && wait=60
             sleep $wait
           done
+
+      # GitHub often fires the schedule hours late, which left gaps with no updates.
+      # When the loop above finishes normally, start the next run straight away.
+      # (Skipped if this run was cancelled, e.g. replaced by a newer run.)
+      - name: Start the next run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run update-prices.yml --repo "${{ github.repository }}" --ref main
