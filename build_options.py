@@ -1,11 +1,13 @@
-"""Weekly: pick the most-traded options on the most active US underlyings.
+"""Every weekday: pick the most-traded options on the most active US underlyings.
 
-For each underlying, takes the next 2 expiries and keeps the contracts with the
-highest volume (calls and puts), so expired contracts roll off automatically.
+For each underlying, takes the next 2 expiries that are at least MIN_DAYS_TO_EXPIRY
+days away (so daily/short-dated contracts don't expire before the next rebuild) and
+keeps the contracts with the highest volume (calls and puts).
 Writes options_universe.csv (same columns as universe.csv).
 """
 import csv
 import time
+from datetime import date, timedelta
 from pathlib import Path
 
 import yfinance as yf
@@ -15,6 +17,7 @@ UNDERLYINGS = ("SPY QQQ IWM DIA TLT GLD SLV USO XLF SMH "
                "PLTR MSTR COIN MU INTC SMCI BA JPM BAC UBER").split()
 EXPIRIES_PER_UNDERLYING = 2
 CONTRACTS_PER_EXPIRY = 5  # top N calls + top N puts by volume
+MIN_DAYS_TO_EXPIRY = 7    # skip expiries closer than this
 
 OUT = Path(__file__).resolve().parent / "options_universe.csv"
 
@@ -26,10 +29,12 @@ def top(df, n):
 
 def main():
     rows = []
+    cutoff = (date.today() + timedelta(days=MIN_DAYS_TO_EXPIRY)).isoformat()
     for u in UNDERLYINGS:
         try:
             t = yf.Ticker(u)
-            for exp in list(t.options)[:EXPIRIES_PER_UNDERLYING]:
+            expiries = [e for e in t.options if e >= cutoff]
+            for exp in expiries[:EXPIRIES_PER_UNDERLYING]:
                 chain = t.option_chain(exp)
                 for side, df in (("Call", chain.calls), ("Put", chain.puts)):
                     for _, o in top(df, CONTRACTS_PER_EXPIRY).iterrows():

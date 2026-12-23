@@ -2,7 +2,7 @@ name: Rebuild options and stock lists
 
 on:
   schedule:
-    - cron: "17 1 * * 1"   # every Monday 01:17 UTC (06:47 IST)
+    - cron: "17 1 * * 1-5"   # every weekday 01:17 UTC (06:47 IST): options daily, stocks on Mondays
   workflow_dispatch:
   push:
     branches: [main]
@@ -22,11 +22,17 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python build_stocks.py
+      - name: Rebuild stock list (Mondays, or when started by hand / by a push)
+        run: |
+          if [ "$(date -u +%u)" = "1" ] || [ "${{ github.event_name }}" != "schedule" ]; then
+            python build_stocks.py
+          else
+            echo "not Monday - keeping stock list"
+          fi
       - run: python build_options.py
       - name: Commit if changed
         run: |
           git config user.name  "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
           git add options_universe.csv stocks_universe.csv
-          git diff --cached --quiet || (git commit -m "Weekly options and stock list refresh" && git push)
+          git diff --cached --quiet || (git commit -m "Options and stock list refresh" && git push)
