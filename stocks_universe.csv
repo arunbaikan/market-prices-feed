@@ -405,7 +405,6 @@ AAT,American Assets Trust,Stock,USD,1,S&P 600
 ABCB,Ameris Bancorp,Stock,USD,1,S&P 600
 ABG,Asbury Automotive Group,Stock,USD,1,S&P 600
 ABM,"ABM Industries, Inc.",Stock,USD,1,S&P 600
-ABR,Arbor Realty Trust,Stock,USD,1,S&P 600
 ACAD,Acadia Pharmaceuticals,Stock,USD,1,S&P 600
 ACHC,Acadia Healthcare,Stock,USD,1,S&P 600
 ACIW,ACI Worldwide,Stock,USD,1,S&P 600
@@ -458,6 +457,7 @@ ATEN,"A10 Networks, Inc.",Stock,USD,1,S&P 600
 ATMU,Atmus Filtration Technologies Inc.,Stock,USD,1,S&P 600
 AUB,"Atlantic Union Bankshares, Corp.",Stock,USD,1,S&P 600
 AVA,Avista Corporation,Stock,USD,1,S&P 600
+AVPT,AvePoint,Stock,USD,1,S&P 600
 AWI,"Armstrong World Industries, Inc.",Stock,USD,1,S&P 600
 AWR,American States Water Company,Stock,USD,1,S&P 600
 AX,"Axos Financial, Inc.",Stock,USD,1,S&P 600
@@ -652,6 +652,7 @@ HTH,Hilltop Holdings Inc.,Stock,USD,1,S&P 600
 HTLD,"Heartland Express, Inc.",Stock,USD,1,S&P 600
 HTO,H2O America,Stock,USD,1,S&P 600
 HUBG,"Hub Group, Inc.",Stock,USD,1,S&P 600
+HURN,Huron Consulting Group,Stock,USD,1,S&P 600
 HWKN,"Hawkins, Inc.",Stock,USD,1,S&P 600
 HZO,"MarineMax, Inc.",Stock,USD,1,S&P 600
 IART,Integra Lifesciences Holdings,Stock,USD,1,S&P 600
@@ -660,7 +661,6 @@ ICHR,"Ichor Holdings, Ltd.",Stock,USD,1,S&P 600
 ICUI,ICU Medical,Stock,USD,1,S&P 600
 IIPR,"Innovative Industrial Properties, Inc.",Stock,USD,1,S&P 600
 INDB,Independent Bank Corp.,Stock,USD,1,S&P 600
-INDV,Indivior,Stock,USD,1,S&P 600
 INSP,"Inspire Medical Systems, Inc.",Stock,USD,1,S&P 600
 INSW,"International Seaways, Inc.",Stock,USD,1,S&P 600
 INVA,"Innoviva, Inc.",Stock,USD,1,S&P 600
@@ -707,6 +707,7 @@ LKQ,LKQ Corporation,Stock,USD,1,S&P 600
 LMAT,LeMaitre Vascular,Stock,USD,1,S&P 600
 LNC,Lincoln Financial,Stock,USD,1,S&P 600
 LNN,Lindsay Corporation,Stock,USD,1,S&P 600
+LOAR,"Loar Holdings, Inc.",Stock,USD,1,S&P 600
 LPG,Dorian LPG Ltd.,Stock,USD,1,S&P 600
 LQDA,Liquidia Corporation,Stock,USD,1,S&P 600
 LQDT,"Liquidity Services, Inc.",Stock,USD,1,S&P 600
@@ -715,7 +716,6 @@ LTC,"LTC Properties, Inc.",Stock,USD,1,S&P 600
 LTH,"Life Time Group Holdings, Inc.",Stock,USD,1,S&P 600
 LUMN,Lumen Technologies,Stock,USD,1,S&P 600
 LW,Lamb Weston,Stock,USD,1,S&P 600
-LXP,Lexington Realty Trust,Stock,USD,1,S&P 600
 LYFT,"Lyft, Inc.",Stock,USD,1,S&P 600
 LZ,"LegalZoom.com, Inc.",Stock,USD,1,S&P 600
 LZB,"La-Z-Boy, Inc.",Stock,USD,1,S&P 600
@@ -734,6 +734,7 @@ MD,Pediatrix Medical Group,Stock,USD,1,S&P 600
 MDU,"MDU Resources Group, Inc.",Stock,USD,1,S&P 600
 MFP,"Midera Food Processing, Inc.",Stock,USD,1,S&P 600
 MGEE,"MGE Energy, Inc.",Stock,USD,1,S&P 600
+MGRC,McGrath RentCorp,Stock,USD,1,S&P 600
 MGY,"Magnolia Oil & Gas, Corp.",Stock,USD,1,S&P 600
 MHK,Mohawk Industries,Stock,USD,1,S&P 600
 MHO,"M/I Homes, Inc.",Stock,USD,1,S&P 600
@@ -748,6 +749,7 @@ MRP,"Millrose Properties, Inc.",Stock,USD,1,S&P 600
 MRTN,"Marten Transport, Ltd.",Stock,USD,1,S&P 600
 MSEX,Middlesex Water Company,Stock,USD,1,S&P 600
 MSGK,MSG Knickerbockers Corp.,Stock,USD,1,S&P 600
+MSGR,MSG Rangers Corp.,Stock,USD,1,S&P 600
 MTCH,Match Group,Stock,USD,1,S&P 600
 MTH,Meritage Homes Corporation,Stock,USD,1,S&P 600
 MTRN,Materion Corp.,Stock,USD,1,S&P 600
@@ -840,7 +842,6 @@ PZZA,Papa John's Pizza,Stock,USD,1,S&P 600
 QDEL,QuidelOrtho,Stock,USD,1,S&P 600
 QNST,"QuinStreet, Inc.",Stock,USD,1,S&P 600
 QTWO,"Q2 Holdings, Inc.",Stock,USD,1,S&P 600
-RAMP,"LiveRamp Holdings, Inc.",Stock,USD,1,S&P 600
 RAL,Ralliant Corp,Stock,USD,1,S&P 600
 RCUS,"Arcus Biosciences, Inc.",Stock,USD,1,S&P 600
 RDN,"Radian Group, Inc.",Stock,USD,1,S&P 600
@@ -905,7 +906,7 @@ STBA,"S&T Bancorp, Inc.",Stock,USD,1,S&P 600
 STC,Stewart Information Services Corporation,Stock,USD,1,S&P 600
 STEP,StepStone Group,Stock,USD,1,S&P 600
 STRA,"Strategic Education, Inc.",Stock,USD,1,S&P 600
-SUPN,"Supernus, Inc.",Stock,USD,1,S&P 600
+SUPN,"Supernus, Inc",Stock,USD,1,S&P 600
 SXI,Standex International Corporation,Stock,USD,1,S&P 600
 SXT,Sensient Technologies,Stock,USD,1,S&P 600
 TALO,"Talos Energy, Inc.",Stock,USD,1,S&P 600
