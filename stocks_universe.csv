@@ -198,7 +198,6 @@ JEF,Jefferies,Stock,USD,1,S&P 400
 JHX,James Hardie Industries,Stock,USD,1,S&P 400
 JLL,Jones Lang LaSalle,Stock,USD,1,S&P 400
 KBH,KB Home,Stock,USD,1,S&P 400
-KBR,"KBR, Inc.",Stock,USD,1,S&P 400
 KD,Kyndryl,Stock,USD,1,S&P 400
 KEX,Kirby Corporation,Stock,USD,1,S&P 400
 KNF,Knife River Corporation,Stock,USD,1,S&P 400
@@ -219,6 +218,7 @@ LOPE,Grand Canyon Education,Stock,USD,1,S&P 400
 LPX,Louisiana-Pacific,Stock,USD,1,S&P 400
 LSCC,Lattice Semiconductor,Stock,USD,1,S&P 400
 LSTR,Landstar System,Stock,USD,1,S&P 400
+LTH,"Life Time, Inc.",Stock,USD,1,S&P 400
 M,Macy's,Stock,USD,1,S&P 400
 MANH,Manhattan Associates,Stock,USD,1,S&P 400
 MAT,Mattel,Stock,USD,1,S&P 400
@@ -303,7 +303,6 @@ RIG,Transocean,Stock,USD,1,S&P 400
 RLI,RLI Corp.,Stock,USD,1,S&P 400
 RMBS,Rambus,Stock,USD,1,S&P 400
 RNR,RenaissanceRe,Stock,USD,1,S&P 400
-ROIV,Roivant Sciences,Stock,USD,1,S&P 400
 RPM,RPM International,Stock,USD,1,S&P 400
 RRC,Range Resources,Stock,USD,1,S&P 400
 RRX,Regal Rexnord,Stock,USD,1,S&P 400
@@ -336,6 +335,7 @@ SPXC,SPX Technologies,Stock,USD,1,S&P 400
 SR,Spire,Stock,USD,1,S&P 400
 SSB,South State Bank,Stock,USD,1,S&P 400
 SSD,Simpson Manufacturing,Stock,USD,1,S&P 400
+SSNC,SS&C Technologies,Stock,USD,1,S&P 400
 ST,Sensata Technologies,Stock,USD,1,S&P 400
 STAG,STAG Industrial,Stock,USD,1,S&P 400
 STRL,Sterling Infrastructure,Stock,USD,1,S&P 400
@@ -344,6 +344,7 @@ SUI,Sun Communities,Stock,USD,1,S&P 400
 SWX,Southwest Gas Corp,Stock,USD,1,S&P 400
 SYNA,Synaptics,Stock,USD,1,S&P 400
 TEX,Terex,Stock,USD,1,S&P 400
+TGTX,TG Therapeutics,Stock,USD,1,S&P 400
 THC,Tenet Health,Stock,USD,1,S&P 400
 THG,Hanover Insurance,Stock,USD,1,S&P 400
 THO,Thor Industries,Stock,USD,1,S&P 400
@@ -384,7 +385,6 @@ WCC,WESCO International,Stock,USD,1,S&P 400
 WEX,WEX Inc.,Stock,USD,1,S&P 400
 WFRD,Weatherford International,Stock,USD,1,S&P 400
 WH,Wyndham Hotels & Resorts,Stock,USD,1,S&P 400
-WHR,Whirlpool Corporation,Stock,USD,1,S&P 400
 WING,Wingstop,Stock,USD,1,S&P 400
 WLK,Westlake Corporation,Stock,USD,1,S&P 400
 WMG,Warner Music Group,Stock,USD,1,S&P 400
@@ -661,6 +661,7 @@ ICHR,"Ichor Holdings, Ltd.",Stock,USD,1,S&P 600
 ICUI,ICU Medical,Stock,USD,1,S&P 600
 IIPR,"Innovative Industrial Properties, Inc.",Stock,USD,1,S&P 600
 INDB,Independent Bank Corp.,Stock,USD,1,S&P 600
+INGM,Ingram Micro Holding Corp.,Stock,USD,1,S&P 600
 INSP,"Inspire Medical Systems, Inc.",Stock,USD,1,S&P 600
 INSW,"International Seaways, Inc.",Stock,USD,1,S&P 600
 INVA,"Innoviva, Inc.",Stock,USD,1,S&P 600
@@ -713,7 +714,6 @@ LQDA,Liquidia Corporation,Stock,USD,1,S&P 600
 LQDT,"Liquidity Services, Inc.",Stock,USD,1,S&P 600
 LRN,"Stride, Inc.",Stock,USD,1,S&P 600
 LTC,"LTC Properties, Inc.",Stock,USD,1,S&P 600
-LTH,"Life Time Group Holdings, Inc.",Stock,USD,1,S&P 600
 LUMN,Lumen Technologies,Stock,USD,1,S&P 600
 LW,Lamb Weston,Stock,USD,1,S&P 600
 LYFT,"Lyft, Inc.",Stock,USD,1,S&P 600
@@ -801,7 +801,6 @@ PAYO,Payoneer Global Inc.,Stock,USD,1,S&P 600
 PATK,"Patrick Industries, Inc.",Stock,USD,1,S&P 600
 PBH,Prestige Consumer Healthcare,Stock,USD,1,S&P 600
 PBI,"Pitney Bowes, Inc.",Stock,USD,1,S&P 600
-PCRX,"Pacira BioSciences, Inc.",Stock,USD,1,S&P 600
 PDFS,"PDF Solutions, Inc.",Stock,USD,1,S&P 600
 PEB,Pebblebrook Hotel Trust,Stock,USD,1,S&P 600
 PECO,Phillips Edison & Company,Stock,USD,1,S&P 600
@@ -917,7 +916,6 @@ TDW,"Tidewater, Inc.",Stock,USD,1,S&P 600
 TENB,"Tenable, Inc.",Stock,USD,1,S&P 600
 TFIN,"Triumph Bancorp, Inc.",Stock,USD,1,S&P 600
 TFX,Teleflex,Stock,USD,1,S&P 600
-TGTX,"TG Therapeutics, Inc.",Stock,USD,1,S&P 600
 THRM,Gentherm Incorporated,Stock,USD,1,S&P 600
 TILE,"Interface, Inc.",Stock,USD,1,S&P 600
 TMDX,"TransMedics Group, Inc.",Stock,USD,1,S&P 600
