@@ -101,6 +101,8 @@ def load_requests(path=REQUESTS_FILE):
     """Ticker requests downloaded from the request service (one per line, header optional)."""
     try:
         with open(path, newline="", encoding="utf-8") as f:
+            if not f.readline().strip().strip('"').lower().startswith("ticker"):
+                return []                              # not the request list (e.g. an error page)
             out = []
             for row in csv.reader(f):
                 if row and row[-1].strip() and row[-1].strip().lower() != "ticker":

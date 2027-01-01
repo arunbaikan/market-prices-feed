@@ -1,27 +1,24 @@
 /**
- * Ticker request service for the market prices feed.
+ * Ticker request service for the market prices feed (Google Apps Script web app).
  *
- * Paste this into Extensions > Apps Script of a Google Sheet, then
  * Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
  *
  *   .../exec?t=ESM7%20Index   -> records the ticker, answers "ok"
  *   .../exec                  -> answers the list of requested tickers as CSV (read by the feed)
  *
- * Tickers are only stored in the sheet; nothing else is done with them.
+ * Tickers are kept in the script's own properties (no spreadsheet or extra permission
+ * needed); nothing else is done with them.
  */
-var SHEET = 'Requests';
-var MAX_ROWS = 500;
+var KEY = 'tickers';
+var MAX_TICKERS = 300;
 
-function sheet_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sh = ss.getSheetByName(SHEET) || ss.insertSheet(SHEET);
-  if (sh.getLastRow() === 0) sh.appendRow(['Requested at', 'Ticker']);
-  return sh;
+function list_() {
+  var v = PropertiesService.getScriptProperties().getProperty(KEY);
+  return v ? JSON.parse(v) : [];
 }
 
 function doGet(e) {
   var t = ((e && e.parameter && e.parameter.t) || '').replace(/\s+/g, ' ').trim();
-  var sh = sheet_();
   if (t) {
     if (t.length > 40 || !/^[A-Za-z0-9 .\/=^&:_-]+$/.test(t)) {
       return ContentService.createTextOutput('invalid');
@@ -29,22 +26,19 @@ function doGet(e) {
     var lock = LockService.getScriptLock();
     lock.waitLock(10000);
     try {
-      var n = sh.getLastRow();
-      var existing = n > 1 ? sh.getRange(2, 2, n - 1, 1).getValues().map(function (r) {
-        return String(r[0]).toUpperCase();
-      }) : [];
-      if (existing.indexOf(t.toUpperCase()) === -1 && n <= MAX_ROWS) {
-        sh.appendRow([new Date(), t]);
+      var all = list_();
+      var upper = all.map(function (x) { return x.toUpperCase(); });
+      if (upper.indexOf(t.toUpperCase()) === -1 && all.length < MAX_TICKERS) {
+        all.push(t);
+        PropertiesService.getScriptProperties().setProperty(KEY, JSON.stringify(all));
       }
     } finally {
       lock.releaseLock();
     }
     return ContentService.createTextOutput('ok');
   }
-  var n = sh.getLastRow();
-  var rows = n > 1 ? sh.getRange(2, 2, n - 1, 1).getValues() : [];
-  var csv = 'Ticker\n' + rows.map(function (r) {
-    return '"' + String(r[0]).replace(/"/g, '') + '"';
+  var csv = 'Ticker\n' + list_().map(function (x) {
+    return '"' + String(x).replace(/"/g, '') + '"';
   }).join('\n');
   return ContentService.createTextOutput(csv).setMimeType(ContentService.MimeType.CSV);
 }
