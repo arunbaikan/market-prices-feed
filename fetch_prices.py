@@ -13,7 +13,7 @@ from pathlib import Path
 import pandas as pd
 import yfinance as yf
 
-from catalog import bloomberg_for, from_request, generate_futures
+from catalog import bloomberg_for, currency_for, from_request, generate_futures
 
 HERE = Path(__file__).resolve().parent
 SYMBOLS_FILE = HERE / "symbols.csv"          # client's own list (always first)
@@ -112,6 +112,33 @@ def load_requests(path=REQUESTS_FILE):
         return []
 
 
+_search_cache = {}
+
+
+def search_symbol(text):
+    """Look a typed name or ticker up on Yahoo; returns a feed row for the best match, or None."""
+    q = " ".join(str(text).split())
+    if not q or len(q) > 40:
+        return None
+    if q in _search_cache:
+        return dict(_search_cache[q]) if _search_cache[q] else None
+    hit = None
+    try:
+        quotes = yf.Search(q, max_results=8, news_count=0).quotes
+        kinds = ("EQUITY", "ETF", "FUTURE", "INDEX", "CURRENCY", "MUTUALFUND", "CRYPTOCURRENCY")
+        for x in quotes:
+            if x.get("quoteType") in kinds and x.get("symbol"):
+                typ = {"EQUITY": "Stock", "ETF": "ETF", "FUTURE": "Future", "INDEX": "Index",
+                       "CURRENCY": "Currency", "CRYPTOCURRENCY": "Crypto"}.get(x["quoteType"], "Stock")
+                hit = {"Symbol": x["symbol"], "Name": x.get("longname") or x.get("shortname") or q,
+                       "Type": typ, "Currency": currency_for(x["symbol"]), "Multiplier": 1, "Bloomberg": q, "Found": "search"}
+                break
+    except Exception as e:
+        print(f"search failed for {q!r}: {e}")
+    _search_cache[q] = hit
+    return dict(hit) if hit else None
+
+
 def load_all():
     """Client symbols first, then requests, then the market lists; duplicates skipped."""
     rows, seen = [], set()
@@ -119,6 +146,8 @@ def load_all():
         r["List"] = "Client"; rows.append(r); seen.add(r["Symbol"])
     for t in load_requests():                         # tickers the client typed that weren't in the feed
         r = from_request(t)
+        if r is None:
+            r = search_symbol(t)                       # a company name, or a ticker in an unknown format
         if r and r["Symbol"] not in seen:
             r["List"] = "Requested"; rows.append(r); seen.add(r["Symbol"])
         elif r is None and t.strip() and len(t) <= 40:
@@ -295,6 +324,25 @@ def main():
                 a["Status"] = f"ROLLED to {r['Source'].split('.')[0]}"
             aliases.append(a)
     rows = rows[:len([s for s in symbols if s.get("List") == "Client"])] + aliases + rows[len([s for s in symbols if s.get("List") == "Client"]):]
+    retry = [r for r in rows if r["List"] == "Requested" and r["Status"] == "NO DATA"]
+    found = {}
+    for r in retry:
+        hit = search_symbol(r.get("Bloomberg") or r["Symbol"])
+        if hit and hit["Symbol"] != r["Symbol"]:
+            found[r["Symbol"]] = hit
+    if found:
+        extra = download(sorted({h["Symbol"] for h in found.values()}))
+        for r in retry:
+            h = found.get(r["Symbol"])
+            if not h:
+                continue
+            fixed = build_rows([dict(h, List="Requested", Bloomberg=r.get("Bloomberg") or r["Symbol"])], extra)[0]
+            if fixed["Status"] != "NO DATA":
+                typed = r["Symbol"]
+                r.update(fixed)
+                r["Symbol"] = typed                        # keep what the client typed so Excel finds it
+                r["Source"] = h["Symbol"]
+                r["FXtoUSD"] = round(rates[h["Currency"]], 8) if h.get("Currency") in rates else ""
     for r in rows:
         if r["List"] == "Requested" and r["Status"] == "NO DATA":
             r["Status"] = "NOT AVAILABLE in free data"

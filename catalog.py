@@ -110,6 +110,8 @@ def generate_futures(today=None, ahead=CONTRACTS_AHEAD):
         m, y = today.month - 1, today.year % 100
         if today.day > 20:
             m += 1
+        if cycle == MONTHS:                            # energy/crypto months expire the month before
+            m += 1
         n = 0
         while n < ahead:
             if m == 12:
@@ -154,6 +156,42 @@ BBG_EXCH = {v: k for k, v in EXCH_BBG.items()}
 BBG_FUT = {(spec[4], spec[5]): root for root, spec in ROOTS.items() if spec[4]}
 
 
+BBG_ROOTS_ANY = {spec[4]: root for root, spec in ROOTS.items() if spec[4]}
+
+
+def nth_contract(root, n, today=None):
+    """n-th active contract (1 = front) for a catalog root, as a feed symbol."""
+    today = today or date.today()
+    exch, cycle = ROOTS[root][0], ROOTS[root][1]
+    m, y = today.month - 1, today.year % 100
+    if today.day > 20:
+        m += 1
+    if cycle == MONTHS:                                # energy/crypto months expire the month before
+        m += 1
+    k = 0
+    while True:
+        if m == 12:
+            m, y = 0, y + 1
+        if MONTHS[m] in cycle:
+            k += 1
+            if k == n:
+                return f"{root}{MONTHS[m]}{y:02d}.{exch}", MONTH_NAMES[m] + f"{y:02d}"
+        m += 1
+
+
+def generic_future(bbg_root, n, today=None):
+    root = BBG_ROOTS_ANY.get(bbg_root)
+    if not root or not 1 <= n <= 6:
+        return None
+    if n == 1 and ROOTS[root][4]:
+        sym, label = f"{root}=F", "front month"
+    else:
+        sym, label = nth_contract(root, n, today)
+    exch, _c, mult, name = ROOTS[root][:4]
+    return {"Symbol": sym, "Type": "Future", "Currency": "USD", "Multiplier": mult,
+            "Name": f"{name} ({label})"}
+
+
 def from_request(text, today=None):
     """Turn a ticker typed in Excel (Bloomberg or feed style) into a feed row, or None.
 
@@ -171,6 +209,11 @@ def from_request(text, today=None):
         strike = round(float(m.group(6)) * 1000)
         sym = f"{m.group(1)}{m.group(4)}{int(m.group(2)):02d}{int(m.group(3)):02d}{m.group(5)}{strike:08d}"
         return dict(row, Symbol=sym, Type="Option", Currency="USD", Multiplier=100)
+    m = re.fullmatch(r"([A-Z0-9]{1,4}?) ?(\d{1,2}) (INDEX|COMDTY|CURNCY|[A-Z]{2} EQUITY)", up)
+    if m:                                              # Bloomberg generic future, e.g. GC1 Comdty
+        g = generic_future(m.group(1), int(m.group(2)), today)
+        if g:
+            return dict(row, **g)
     m = re.fullmatch(r"(.+?) ([A-Z]{2}) EQUITY", up)
     if m and m.group(2) in BBG_EXCH:
         sym = m.group(1).replace("/", "-").rstrip("-") + BBG_EXCH[m.group(2)]
@@ -205,3 +248,18 @@ def from_request(text, today=None):
           "Currency" if up.endswith("=X") else "Index" if up.startswith("^") else "Stock"
     mult = ROOTS.get(up[:-2], (0, 0, 1))[2] if up.endswith("=F") else 1
     return dict(row, Symbol=up, Type=typ, Multiplier=mult, Bloomberg=t if t != up else "")
+
+
+SUFFIX_CURRENCY = {".L": "GBp", ".DE": "EUR", ".PA": "EUR", ".AS": "EUR", ".MI": "EUR", ".MC": "EUR",
+                   ".BR": "EUR", ".LS": "EUR", ".HE": "EUR", ".VI": "EUR", ".IR": "EUR",
+                   ".SW": "CHF", ".CO": "DKK", ".ST": "SEK", ".OL": "NOK", ".NS": "INR", ".BO": "INR",
+                   ".T": "JPY", ".HK": "HKD", ".TO": "CAD", ".V": "CAD", ".AX": "AUD", ".SI": "SGD"}
+
+
+def currency_for(symbol):
+    """Trading currency from a Yahoo symbol's exchange suffix (US = USD)."""
+    s = symbol.upper()
+    if s.endswith("=X") or s.startswith("^"):
+        return ""
+    suf = "." + s.rsplit(".", 1)[1] if "." in s else ""
+    return SUFFIX_CURRENCY.get(suf, "USD")
