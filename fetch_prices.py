@@ -21,7 +21,7 @@ REQUESTS_FILE = HERE / "requests.csv"        # tickers typed in Excel that were 
 UNIVERSE_FILES = [HERE / "universe.csv", HERE / "stocks_universe.csv", HERE / "options_universe.csv"]  # wider market list
 BATCH = 150
 OUTPUT_FILE = HERE / "prices.csv"
-COLUMNS = ["Symbol", "Name", "Type", "Currency", "Multiplier", "Bloomberg", "Source", "Last", "PrevClose",
+COLUMNS = ["Symbol", "Name", "Type", "Currency", "FXtoUSD", "Multiplier", "Bloomberg", "Source", "Last", "PrevClose",
            "Change", "ChangePct", "DayHigh", "DayLow", "Volume", "PriceDate", "UpdatedUTC", "Status", "List"]
 
 
@@ -189,6 +189,31 @@ def bars_for(data, ticker):
     return df if df is not None and not df.empty else None
 
 
+# ---------------------------------------------------------------- FX to USD
+FX_CCYS = ["EUR", "GBP", "CHF", "SEK", "NOK", "DKK", "JPY", "HKD", "INR", "CAD", "AUD", "NZD",
+           "SGD", "CNH", "MXN", "ZAR", "TRY"]
+
+
+def fx_tickers():
+    """Both directions for each currency; whichever Yahoo prices is used."""
+    return [f"{c}USD=X" for c in FX_CCYS] + [f"USD{c}=X" for c in FX_CCYS]
+
+
+def fx_rates(data):
+    """Currency -> USD value of 1 unit (GBp = pence, so 1/100 of GBP)."""
+    rates = {"USD": 1.0}
+    for c in FX_CCYS:
+        direct, inverse = bars_for(data, f"{c}USD=X"), bars_for(data, f"USD{c}=X")
+        if direct is not None and float(direct["Close"].iloc[-1]) > 0:
+            rates[c] = float(direct["Close"].iloc[-1])
+        elif inverse is not None and float(inverse["Close"].iloc[-1]) > 0:
+            rates[c] = 1.0 / float(inverse["Close"].iloc[-1])
+    if "GBP" in rates:
+        rates["GBp"] = rates["GBP"] / 100
+        rates["GBX"] = rates["GBP"] / 100
+    return rates
+
+
 def build_rows(symbols, data):
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
     out = []
@@ -244,8 +269,15 @@ def main():
     priority |= {s["Fallback"].strip() for s in symbols if s.get("List") == "Client" and (s.get("Fallback") or "").strip()}
     priority |= {n for s in symbols if s.get("List") == "Client" and s.get("Type") == "Future" for n in next_contracts(s["Symbol"])}
     previous = load_previous()
+    tickers |= set(fx_tickers())
+    priority |= set(fx_tickers())
     data = download(sorted(tickers), priority)
     rows = build_rows(symbols, data)
+    rates = fx_rates(data)
+    print(f"FX to USD: {len(rates)} currencies")
+    for r in rows:
+        c = (r.get("Currency") or "").strip() or ("USD" if r.get("Type") in ("Future", "Option", "Stock", "ETF") else "")
+        r["FXtoUSD"] = round(rates[c], 8) if c in rates else ""
     # Keep the last good price for anything that failed this run, clearly marked.
     for r in rows:
         old = previous.get(r["Symbol"])

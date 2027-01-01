@@ -173,7 +173,10 @@ def from_request(text, today=None):
         return dict(row, Symbol=sym, Type="Option", Currency="USD", Multiplier=100)
     m = re.fullmatch(r"(.+?) ([A-Z]{2}) EQUITY", up)
     if m and m.group(2) in BBG_EXCH:
-        return dict(row, Symbol=m.group(1).replace("/", "-").rstrip("-") + BBG_EXCH[m.group(2)])
+        sym = m.group(1).replace("/", "-").rstrip("-") + BBG_EXCH[m.group(2)]
+        ccy = {"US": "USD", "LN": "GBp", "GY": "EUR", "FP": "EUR", "NA": "EUR", "IM": "EUR", "SM": "EUR",
+               "SW": "CHF", "DC": "DKK", "SS": "SEK", "NO": "NOK", "IN": "INR", "JT": "JPY", "HK": "HKD"}[m.group(2)]
+        return dict(row, Symbol=sym, Currency=ccy)
     m = re.fullmatch(r"([A-Z]{3})([A-Z]{3}) CURNCY", up)
     if m:
         return dict(row, Symbol=f"{m.group(1)}{m.group(2)}=X", Type="Currency", Currency=m.group(2))
@@ -193,6 +196,11 @@ def from_request(text, today=None):
         return None
     if " " in up:
         return None
+    SUFFIX_CCY = {".L": "GBp", ".DE": "EUR", ".PA": "EUR", ".AS": "EUR", ".MI": "EUR", ".MC": "EUR",
+                  ".SW": "CHF", ".CO": "DKK", ".ST": "SEK", ".OL": "NOK", ".NS": "INR", ".BO": "INR",
+                  ".T": "JPY", ".HK": "HKD", ".TO": "CAD", ".AX": "AUD"}
+    suf = "." + up.rsplit(".", 1)[1] if "." in up else ""
+    row["Currency"] = SUFFIX_CCY.get(suf, "USD" if not up.endswith("=X") and not up.startswith("^") else "")
     typ = "Future" if up.endswith("=F") or re.fullmatch(r".+[FGHJKMNQUVXZ]\d{2}\.[A-Z]+", up) else \
           "Currency" if up.endswith("=X") else "Index" if up.startswith("^") else "Stock"
     mult = ROOTS.get(up[:-2], (0, 0, 1))[2] if up.endswith("=F") else 1
