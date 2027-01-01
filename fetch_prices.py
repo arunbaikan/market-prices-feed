@@ -13,7 +13,7 @@ from pathlib import Path
 import pandas as pd
 import yfinance as yf
 
-from catalog import bloomberg_for, currency_for, from_request, generate_futures
+from catalog import bloomberg_for, currency_for, from_request, generate_futures, generic_future
 
 HERE = Path(__file__).resolve().parent
 SYMBOLS_FILE = HERE / "symbols.csv"          # client's own list (always first)
@@ -327,6 +327,13 @@ def main():
     retry = [r for r in rows if r["List"] == "Requested" and r["Status"] == "NO DATA"]
     found = {}
     for r in retry:
+        typed = r["Symbol"]
+        m = re.fullmatch(r"([A-Z]{1,3}) ?(\d{1,2})", typed.upper())
+        if m:                                          # plain "GC1" / "CL2": a Bloomberg generic future
+            g = generic_future(m.group(1), int(m.group(2)))
+            if g:
+                found[typed] = dict(g, Bloomberg=r.get("Bloomberg") or typed)
+                continue
         hit = search_symbol(r.get("Bloomberg") or r["Symbol"])
         if hit and hit["Symbol"] != r["Symbol"]:
             found[r["Symbol"]] = hit
