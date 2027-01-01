@@ -139,9 +139,26 @@ def search_symbol(text):
     return dict(hit) if hit else None
 
 
-def load_all():
-    """Client symbols first, then requests, then the market lists; duplicates skipped."""
+def load_all(only_requests=None):
+    """Client symbols first, then requests, then the market lists; duplicates skipped.
+
+    only_requests: build rows for just these typed tickers (quick mode)."""
     rows, seen = [], set()
+    if only_requests is not None:
+        for t in only_requests:
+            r = from_request(t) or search_symbol(t)
+            if r:
+                r["List"] = "Requested"
+                if not (r.get("Bloomberg") or "").strip():
+                    r["Bloomberg"] = " ".join(t.split())
+                if r["Symbol"] not in seen:
+                    rows.append(r); seen.add(r["Symbol"])
+            elif t.strip() and len(t) <= 40:
+                bad = " ".join(t.split())
+                if bad not in seen:
+                    rows.append({"Symbol": bad, "Name": bad, "Type": "", "Currency": "", "Bloomberg": bad,
+                                 "List": "Requested", "Unrecognised": True}); seen.add(bad)
+        return rows
     for r in load_symbols():
         r["List"] = "Client"; rows.append(r); seen.add(r["Symbol"])
     for t in load_requests():                         # tickers the client typed that weren't in the feed
@@ -288,10 +305,41 @@ def write_csv(rows, path=OUTPUT_FILE):
         w.writerows(rows)
 
 
-def main():
-    symbols = load_all()
+def read_rows(path=OUTPUT_FILE):
+    try:
+        with open(path, newline="", encoding="utf-8") as f:
+            return list(csv.DictReader(f))
+    except OSError:
+        return []
+
+
+def new_requests(prev_rows):
+    """Typed tickers not yet in the published file (matched on symbol or Bloomberg text)."""
+    have = set()
+    for r in prev_rows:
+        have.add((r.get("Symbol") or "").strip().upper())
+        have.add(" ".join((r.get("Bloomberg") or "").split()).upper())
+    out, seen = [], set()
+    for t in load_requests():
+        k = " ".join(t.split()).upper()
+        if k and k not in have and k not in seen:
+            seen.add(k)
+            out.append(" ".join(t.split()))
+    return out
+
+
+def main(quick=False):
+    prev_rows = read_rows() if quick else []
+    if quick:
+        todo = new_requests(prev_rows)
+        if not todo:
+            sys.exit(3)                                # nothing new: caller skips publishing
+        print(f"quick: pricing {len(todo)} new request(s): {todo}")
+        symbols = load_all(only_requests=todo)
+    else:
+        symbols = load_all()
     if not symbols:
-        sys.exit("symbols.csv has no symbols")
+        sys.exit(3 if quick else "symbols.csv has no symbols")
     tickers = {s["Symbol"] for s in symbols if not s.get("Unrecognised")} | {s["Fallback"].strip() for s in symbols if (s.get("Fallback") or "").strip()}
     tickers |= {n for s in symbols if s.get("Type") == "Future" for n in next_contracts(s["Symbol"])}
     priority = {s["Symbol"] for s in symbols if s.get("List") in ("Client", "Requested")}
@@ -362,6 +410,15 @@ def main():
         for b in extra_bbg.get(r["Symbol"], ()):
             if b != r.get("Bloomberg"):
                 rows.append(dict(r, Bloomberg=b, List="Requested (alias)"))
+    if quick:
+        rows = prev_rows + rows                        # new requests appended to the last full refresh
+        for r in rows:
+            for k in COLUMNS:
+                r.setdefault(k, "")
+        write_csv([{k: r.get(k, "") for k in COLUMNS} for r in rows])
+        for r in rows[len(prev_rows):]:
+            print(f"  {r['Symbol']} -> {r['Source']} {r['Last']} {r['Status']}")
+        return
     write_csv(rows)
     ok = sum(r["Status"].startswith(("OK", "PROXY", "ROLLED")) for r in rows)
     stale = sum(r["Status"].startswith("STALE") for r in rows)
@@ -375,4 +432,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(quick="--quick" in sys.argv)

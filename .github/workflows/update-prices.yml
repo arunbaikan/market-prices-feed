@@ -41,7 +41,7 @@ jobs:
 
       # Publishes prices.csv to a separate "data" branch as a single commit,
       # so the main branch history stays clean.
-      - name: Refresh prices every 10 minutes for ~5.5 hours
+      - name: Refresh prices every 10 minutes (new tickers every minute) for ~5.5 hours
         env:
           PUSH_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
           MINUTES: ${{ inputs.minutes || '330' }}
@@ -60,20 +60,32 @@ jobs:
           curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/data/prices.csv" -o prices.csv || true
           m=${MINUTES//[^0-9]/}; [ -z "$m" ] && m=330
           end=$((SECONDS + m*60))
+          fetch_requests() {
+            # tickers typed in Excel that were not in the feed (request service URL in requests_source.txt)
+            if [ -s requests_source.txt ]; then
+              curl -fsSL -m 30 "$(head -1 requests_source.txt)" -o requests.csv.new && mv requests.csv.new requests.csv
+            fi
+          }
           while [ $SECONDS -lt $end ]; do
             start=$SECONDS
             git pull -q --ff-only || true          # pick up symbol list changes
-            # tickers typed in Excel that were not in the feed (request service URL in requests_source.txt)
-            if [ -s requests_source.txt ]; then
-              curl -fsSL -m 30 "$(head -1 requests_source.txt)" -o requests.csv || echo "request list unavailable"
-            fi
+            fetch_requests || echo "request list unavailable"
             if python fetch_prices.py && publish; then
-              echo "published at $(date -u +%H:%M) UTC"
+              echo "full refresh published at $(date -u +%H:%M) UTC"
             else
-              echo "run failed at $(date -u +%H:%M) UTC - keeping last good prices"
+              echo "full refresh failed at $(date -u +%H:%M) UTC - keeping last good prices"
             fi
-            wait=$(( 600 - (SECONDS - start) )); [ $wait -lt 60 ] && wait=60
-            sleep $wait
+            # Between full refreshes, check every minute for newly requested tickers and price just those
+            while [ $((SECONDS - start)) -lt 540 ] && [ $SECONDS -lt $end ]; do
+              sleep 60
+              fetch_requests 2>/dev/null || continue
+              rc=0; python fetch_prices.py --quick || rc=$?
+              if [ $rc -eq 0 ]; then
+                publish && echo "new tickers published at $(date -u +%H:%M) UTC"
+              elif [ $rc -ne 3 ]; then
+                echo "quick check failed at $(date -u +%H:%M) UTC"
+              fi
+            done
           done
 
       # GitHub often fires the schedule hours late, which left gaps with no updates.
