@@ -355,13 +355,6 @@ def main(quick=False):
     for r in rows:
         c = (r.get("Currency") or "").strip() or ("USD" if r.get("Type") in ("Future", "Option", "Stock", "ETF") else "")
         r["FXtoUSD"] = round(rates[c], 8) if c in rates else ""
-    # Keep the last good price for anything that failed this run, clearly marked.
-    for r in rows:
-        old = previous.get(r["Symbol"])
-        if r["Status"] == "NO DATA" and old:
-            keep = {k: old.get(k, "") for k in ("Source", "Last", "PrevClose", "Change", "ChangePct",
-                                                 "DayHigh", "DayLow", "Volume", "PriceDate")}
-            r.update(keep, Status=f"STALE - last good {old.get('UpdatedUTC', '')[:16]} UTC")
     # Old (rolled-from) client symbols keep working in existing spreadsheets: same prices, marked as rolled.
     aliases = []
     for s, r in zip(symbols, rows):
@@ -398,6 +391,13 @@ def main(quick=False):
                 r["Symbol"] = typed                        # keep what the client typed so Excel finds it
                 r["Source"] = h["Symbol"]
                 r["FXtoUSD"] = round(rates[h["Currency"]], 8) if h.get("Currency") in rates else ""
+    # Keep the last good price for anything that failed this run, clearly marked.
+    for r in rows:
+        old = previous.get(r["Symbol"])
+        if r["Status"] == "NO DATA" and old:
+            keep = {k: old.get(k, "") for k in ("Source", "Last", "PrevClose", "Change", "ChangePct",
+                                                 "DayHigh", "DayLow", "Volume", "PriceDate")}
+            r.update(keep, Status=f"STALE - last good {old.get('UpdatedUTC', '')[:16]} UTC")
     for r in rows:
         if r["List"] == "Requested" and r["Status"] == "NO DATA":
             r["Status"] = "NOT AVAILABLE in free data"
